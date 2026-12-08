@@ -1,0 +1,72 @@
+{
+  "itensResolvidosIds": [
+    "rev-1",
+    "rev-2"
+  ],
+  "decisoes": [
+    {
+      "id": "dec-1790015143921-f950",
+      "itemId": "rev-2",
+      "acao": "fundir",
+      "candidatoTitulo": "Polícia Civil fecha laboratório clandestino com canetas falsas de Ozempic na Mooca",
+      "candidatoFonte": "Folha de S.Paulo Notícias",
+      "alvoCodigo": "EVT-2026-000055",
+      "alvoMunicipio": "São Paulo",
+      "alvoUf": "SP",
+      "curadorEmail": "leandrovianas@yahoo.com.br",
+      "curadorNome": "Leandro Viana",
+      "dataHora": "21/09/2026, 15:25:43",
+      "resultadoDescricao": "Fusão do candidato 'Polícia Civil fecha laboratório clandestino com canetas falsas de Ozempic na Mooca' ao evento alvo EVT-2026-000055. Fonte secundária vinculada e quantitativo fiscal auditado e consolidado.",
+      "tabelaAfetada": "core.dedup_decisoes & core.eventos"
+    },
+    {
+      "id": "dec-1790014863799-0904",
+      "itemId": "rev-1",
+      "acao": "fundir",
+      "candidatoTitulo": "Polícia apreende carga de tirzepatida e peptídeos em Foz do Iguaçu",
+      "candidatoFonte": "G1 Paraná (S01)",
+      "alvoCodigo": "EVT-2026-000104",
+      "alvoMunicipio": "Foz do Iguaçu",
+      "alvoUf": "PR",
+      "curadorEmail": "leandrovianas@yahoo.com.br",
+      "curadorNome": "Leandro Viana",
+      "dataHora": "21/09/2026, 15:21:03",
+      "resultadoDescricao": "Fusão do candidato 'Polícia apreende carga de tirzepatida e peptídeos em Foz do Iguaçu' ao evento alvo EVT-2026-000104. Fonte secundária vinculada e quantitativo fiscal auditado e consolidado.",
+      "tabelaAfetada": "core.dedup_decisoes & core.eventos"
+    }
+  ],
+  "eventosOverrides": {
+    "EVT-2026-000104": {
+      "unidades_totais": 1850,
+      "confianca": 0.99,
+      "fontes": [
+        {
+          "tipo": "secundaria",
+          "veiculo": "G1 Paraná (S01)",
+          "nome": "G1 Paraná (S01) - Notícia Confirmada",
+          "titulo": "Polícia apreende carga de tirzepatida e peptídeos em Foz do Iguaçu",
+          "url": "https://g1.globo.com/pr/parana/noticia/2026/08/24/operacao-conjunta-apreende-lote-recorde-de-canetas-emagrecedoras-no-oeste-do-parana.ghtml",
+          "data": "2026-08-24",
+          "sha256": "dedup_audit_954e6c92f7e8a9b0c1d2e3f4a5b6c7d8e9f"
+        }
+      ]
+    },
+    "EVT-2026-000055": {
+      "unidades_totais": 1250,
+      "confianca": 0.99,
+      "fontes": [
+        {
+          "tipo": "secundaria",
+          "veiculo": "Folha de S.Paulo Notícias",
+          "nome": "Folha de S.Paulo Notícias - Notícia Confirmada",
+          "titulo": "Polícia Civil fecha laboratório clandestino com canetas falsas de Ozempic na Mooca",
+          "url": "https://www1.folha.uol.com.br/cotidiano/2026/06/policia-civil-fecha-laboratorio-clandestino-com-canetas-falsas-de-ozempic-na-mooca.shtml",
+          "data": "2026-06-19",
+          "sha256": "dedup_audit_62bd8e15f7e8a9b0c1d2e3f4a5b6c7d8e9f"
+        }
+      ]
+    }
+  },
+  "eventosNovosSeparados": [],
+  "relacoesCriadas": []
+}

@@ -1,0 +1,56 @@
+name: CI — Pipeline ETL & Web Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  python-etl:
+    name: Validar Pipeline ETL Python
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Executar pipeline ETL ponta a ponta (E1–E9)
+        run: python -m pipeline.flows.pipeline_flow
+
+      - name: Verificar sintaxe do gerador de relatório PDF
+        run: python -m py_compile pipeline/reports/relatorio_inteligencia_pdf.py
+
+  web-build:
+    name: Validar TypeScript e Build Next.js
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: apps/web
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: "apps/web/package-lock.json"
+
+      - name: Instalar dependências Web
+        run: npm ci --legacy-peer-deps
+
+      - name: Verificação de tipos TypeScript
+        run: npx tsc --noEmit
+
+      - name: Build Next.js (modo completo)
+        run: npm run build
