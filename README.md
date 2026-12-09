@@ -170,12 +170,12 @@ Acesse **http://localhost:3000**.
 
 ## 🌐 Publicação no GitHub Pages e GitHub Actions
 
-O projeto já está preparado para publicação automática via **GitHub Actions** no **GitHub Pages** (`https://leandrocostaesilva.github.io/canetaconfiscada/`):
+O projeto já está preparado para publicação automática via **GitHub Actions** no **GitHub Pages** (**https://canetaconfiscada.com.br/**):
 
 1. **Workflow de Deploy ([`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml))**:
    - Acionado automaticamente a cada `push` na branch `main` (ou manualmente via `workflow_dispatch`).
    - Executa `node scripts/prepare-pages-data.mjs` para gerar o snapshot estático (`/static-api/eventos.json`, `/static-api/serie-12m.json`, `/static-api/eventos.csv`).
-   - Compila o frontend Next.js em modo estático (`GITHUB_PAGES=true npm run build` com `output: "export"` e `basePath: "/canetaconfiscada"`), gerando inclusive todas as 75 rotas estáticas `/eventos/[codigo]/`.
+   - Compila o frontend Next.js em modo estático (`GITHUB_PAGES=true` com `output: "export"` e `PAGES_BASE_PATH` detectado automaticamente via `actions/configure-pages@v5` — raiz `/` no domínio próprio `canetaconfiscada.com.br`), gerando inclusive todas as rotas estáticas `/eventos/[codigo]/`.
    - Publica o artefato `apps/web/out` via `actions/deploy-pages@v4`.
 2. **Workflow de CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml))**:
    - Valida a pipeline Python (`python -m pipeline.flows.pipeline_flow` e compilação de `relatorio_inteligencia_pdf.py`), verificação TypeScript (`npx tsc --noEmit`) e build Next.js em todo `push` e `pull_request`.

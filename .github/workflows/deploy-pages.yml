@@ -35,6 +35,7 @@ jobs:
           cache-dependency-path: "apps/web/package-lock.json"
 
       - name: Configurar GitHub Pages
+        id: pages
         uses: actions/configure-pages@v5
 
       - name: Instalar dependências Web
@@ -44,9 +45,12 @@ jobs:
         run: node scripts/prepare-pages-data.mjs
 
       - name: Preparar rotas e gerar exportação estática (output export)
+        env:
+          GITHUB_PAGES: "true"
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
           rm -rf src/app/api
-          GITHUB_PAGES=true npm run build
+          npm run build
           touch out/.nojekyll
 
       - name: Enviar artefato do GitHub Pages
