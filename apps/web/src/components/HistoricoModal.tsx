@@ -88,7 +88,7 @@ const CustomTooltipCategoria = ({
     const item: ItemSerieHistorica = payload[0].payload;
     const totalMes = item.unidades_nucleo_glp1 + item.unidades_peptideos_fora_nucleo;
     return (
-      <div className="bg-[#0b1329] border border-slate-800 p-3.5 rounded-xl shadow-2xl text-xs space-y-2 min-w-[310px]">
+      <div className="bg-[#0b1329] border border-slate-800 p-3 sm:p-3.5 rounded-xl shadow-2xl text-xs space-y-2 min-w-[240px] sm:min-w-[310px] max-w-[88vw]">
         <div className="font-bold text-slate-100 border-b border-slate-800 pb-1.5 flex justify-between items-center">
           <span>{formatarMesTooltip(item.mes)}</span>
           <span className="text-[10px] text-slate-400 font-normal">{item.total_eventos} ações registradas</span>
@@ -181,7 +181,11 @@ const CustomTooltipOrigem = ({
   return null;
 };
 
-export default function HistoricoModal() {
+interface HistoricoModalProps {
+  triggerClassName?: string;
+}
+
+export default function HistoricoModal({ triggerClassName }: HistoricoModalProps = {}) {
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [dados, setDados] = useState<ItemSerieHistorica[]>([]);
@@ -261,21 +265,21 @@ export default function HistoricoModal() {
         if (e.target === e.currentTarget) setIsOpen(false);
       }}
     >
-      <div className="bg-slate-900 border border-slate-800 text-slate-100 w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[94vh]">
+      <div className="bg-slate-900 border border-slate-800 text-slate-100 w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[94dvh]">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/80 shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="p-2 bg-sky-500/10 rounded-xl text-sky-400 border border-sky-500/20">
+        <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4 border-b border-slate-800 bg-slate-950/80 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className="p-2 bg-sky-500/10 rounded-xl text-sky-400 border border-sky-500/20 shrink-0">
               <TrendingUp className="w-5 h-5" />
             </div>
-            <div>
-              <h2 className="text-base sm:text-lg font-bold text-slate-100 flex items-center gap-2">
-                Evolução Histórica de Apreensões & Ações Fiscais
-                <span className="text-[10px] font-semibold px-2 py-0.5 bg-sky-950 text-sky-400 border border-sky-800 rounded-full">
+            <div className="min-w-0">
+              <h2 className="text-sm sm:text-lg font-bold text-slate-100 flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <span className="truncate">Evolução Histórica de Apreensões</span>
+                <span className="text-[10px] font-semibold px-2 py-0.5 bg-sky-950 text-sky-400 border border-sky-800 rounded-full shrink-0">
                   Últimos 12 Meses
                 </span>
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-[11px] sm:text-xs text-slate-400 line-clamp-1">
                 Acompanhamento temporal mensal de canetas do núcleo GLP-1 e peptídeos ampliados
               </p>
             </div>
@@ -283,7 +287,7 @@ export default function HistoricoModal() {
 
           <button
             onClick={() => setIsOpen(false)}
-            className="p-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/80 rounded-xl transition-colors cursor-pointer border border-transparent hover:border-slate-700"
+            className="p-2 text-slate-400 hover:text-slate-100 hover:bg-slate-800/80 rounded-xl transition-colors cursor-pointer border border-transparent hover:border-slate-700 shrink-0"
             title="Fechar gráfico (Esc)"
             aria-label="Fechar gráfico histórico"
           >
@@ -294,7 +298,7 @@ export default function HistoricoModal() {
         {/* Corpo com Scroll para Viewports Reduzidas */}
         <div className="overflow-y-auto flex-1 flex flex-col">
           {/* KPI Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 px-6 py-4 bg-slate-950/40 border-b border-slate-800/80 shrink-0">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 px-4 py-3.5 sm:px-6 sm:py-4 bg-slate-950/40 border-b border-slate-800/80 shrink-0">
             <div className="bg-slate-900/90 border border-slate-800 p-3.5 rounded-xl">
               <span className="text-xs text-slate-400">Total de Unidades Confiscadas</span>
               <div className="text-2xl font-bold text-sky-400 mt-0.5">
@@ -338,38 +342,40 @@ export default function HistoricoModal() {
           </div>
 
           {/* Controles do Gráfico */}
-          <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-3 border-b border-slate-800 bg-slate-900/40 shrink-0">
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-slate-400 flex items-center gap-1">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 px-4 py-3 sm:px-6 border-b border-slate-800 bg-slate-900/40 shrink-0">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full sm:w-auto">
+              <span className="text-xs text-slate-400 flex items-center gap-1 shrink-0">
                 <Filter className="w-3.5 h-3.5" /> Segmentar por:
               </span>
-              <div className="inline-flex p-1 bg-slate-950 border border-slate-800 rounded-lg">
+              <div className="grid grid-cols-2 sm:inline-flex p-1 bg-slate-950 border border-slate-800 rounded-lg gap-1">
                 <button
                   onClick={() => setVisao("categoria")}
-                  className={`px-3 py-1 text-xs font-medium rounded-md transition-all cursor-pointer ${
+                  className={`px-2.5 sm:px-3 py-1.5 sm:py-1 text-[11px] sm:text-xs font-medium rounded-md transition-all cursor-pointer text-center ${
                     visao === "categoria"
                       ? "bg-sky-600 text-white shadow-sm"
                       : "text-slate-400 hover:text-slate-200"
                   }`}
                 >
-                  Canetas Paraguaias & GLP-1 vs Peptídeos
+                  <span className="hidden sm:inline">Canetas Paraguaias & GLP-1 vs Peptídeos</span>
+                  <span className="sm:hidden">GLP-1 × Peptídeos</span>
                 </button>
                 <button
                   onClick={() => setVisao("origem")}
-                  className={`px-3 py-1 text-xs font-medium rounded-md transition-all cursor-pointer ${
+                  className={`px-2.5 sm:px-3 py-1.5 sm:py-1 text-[11px] sm:text-xs font-medium rounded-md transition-all cursor-pointer text-center ${
                     visao === "origem"
                       ? "bg-sky-600 text-white shadow-sm"
                       : "text-slate-400 hover:text-slate-200"
                   }`}
                 >
-                  Fabricação Nacional vs Fabricados no Exterior
+                  <span className="hidden sm:inline">Fabricação Nacional vs Fabricados no Exterior</span>
+                  <span className="sm:hidden">Nacional × Exterior</span>
                 </button>
               </div>
             </div>
 
             <button
               onClick={exportarCSV}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium rounded-lg border border-slate-700 transition-colors cursor-pointer"
+              className="flex items-center justify-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium rounded-lg border border-slate-700 transition-colors cursor-pointer w-full sm:w-auto"
             >
               <Download className="w-3.5 h-3.5 text-sky-400" />
               <span>Exportar Série (CSV)</span>
@@ -377,9 +383,9 @@ export default function HistoricoModal() {
           </div>
 
           {/* Legenda Informativa dos Eixos (Abscissa e Ordenada) */}
-          <div className="flex flex-wrap items-center justify-between gap-2 px-6 pt-3 pb-1 text-[11px] text-slate-400 bg-slate-950/20">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 pt-3 pb-1 text-[11px] text-slate-400 bg-slate-950/20">
             <div className="flex items-center gap-1.5 text-slate-300">
-              <Calendar className="w-3.5 h-3.5 text-sky-400" />
+              <Calendar className="w-3.5 h-3.5 text-sky-400 shrink-0" />
               <span>
                 Eixo da Abscissa (Horizontal): <strong className="text-sky-300">Mês de Referência (Últimos 12 Meses)</strong>
               </span>
@@ -390,7 +396,7 @@ export default function HistoricoModal() {
           </div>
 
           {/* Área do Gráfico com Altura Responsiva */}
-          <div className="p-6 flex-1 min-h-[380px] flex items-center justify-center">
+          <div className="p-3 sm:p-6 flex-1 min-h-[280px] sm:min-h-[380px] flex items-center justify-center">
             {loading ? (
               <div className="flex flex-col items-center gap-2 text-slate-400 text-sm">
                 <Loader2 className="w-6 h-6 animate-spin text-sky-400" />
@@ -399,19 +405,21 @@ export default function HistoricoModal() {
             ) : dados.length === 0 ? (
               <div className="text-slate-500 text-sm">Nenhum dado disponível no momento.</div>
             ) : (
-              <ResponsiveContainer width="100%" height={340}>
+              <ResponsiveContainer width="100%" height={300}>
                 {visao === "categoria" ? (
-                  <BarChart data={dados} margin={{ top: 15, right: 25, left: 10, bottom: 25 }}>
+                  <BarChart data={dados} margin={{ top: 12, right: 12, left: -8, bottom: 20 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
                     <XAxis
                       dataKey="mes"
                       stroke="#64748b"
                       tickLine={{ stroke: "#475569" }}
                       axisLine={{ stroke: "#334155" }}
-                      tick={{ fill: "#cbd5e1", fontSize: 11, fontWeight: 500 }}
+                      tick={{ fill: "#cbd5e1", fontSize: 10, fontWeight: 500 }}
                       tickFormatter={formatarMesAbscissa}
                       interval={0}
-                      height={45}
+                      angle={-25}
+                      textAnchor="end"
+                      height={48}
                     />
                     <YAxis
                       stroke="#64748b"
@@ -442,17 +450,19 @@ export default function HistoricoModal() {
                     />
                   </BarChart>
                 ) : (
-                  <LineChart data={dados} margin={{ top: 15, right: 25, left: 10, bottom: 25 }}>
+                  <LineChart data={dados} margin={{ top: 12, right: 12, left: -8, bottom: 20 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
                     <XAxis
                       dataKey="mes"
                       stroke="#64748b"
                       tickLine={{ stroke: "#475569" }}
                       axisLine={{ stroke: "#334155" }}
-                      tick={{ fill: "#cbd5e1", fontSize: 11, fontWeight: 500 }}
+                      tick={{ fill: "#cbd5e1", fontSize: 10, fontWeight: 500 }}
                       tickFormatter={formatarMesAbscissa}
                       interval={0}
-                      height={45}
+                      angle={-25}
+                      textAnchor="end"
+                      height={48}
                     />
                     <YAxis
                       stroke="#64748b"
@@ -518,10 +528,13 @@ export default function HistoricoModal() {
       {/* Botão de Ação Rápida no Topo */}
       <button
         onClick={handleOpen}
-        className="flex items-center gap-2 px-3.5 py-1.5 bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white text-xs font-semibold rounded-xl shadow-lg shadow-sky-950/40 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+        className={
+          triggerClassName ||
+          "flex items-center gap-2 px-3 sm:px-3.5 py-1.5 bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white text-xs font-semibold rounded-xl shadow-lg shadow-sky-950/40 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+        }
         title="Visualizar evolução temporal de apreensões e medidas regulatórias"
       >
-        <BarChart3 className="w-4 h-4 text-sky-200" />
+        <BarChart3 className="w-4 h-4 text-sky-200 shrink-0" />
         <span className="hidden sm:inline">Gráfico Histórico (12 Meses)</span>
         <span className="sm:hidden">Gráfico</span>
       </button>

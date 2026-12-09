@@ -20,7 +20,11 @@ import {
   MarcaParaguaia,
 } from "@/lib/canetasParaguaiasData";
 
-export default function CanetasParaguaiasModal() {
+interface CanetasParaguaiasModalProps {
+  triggerClassName?: string;
+}
+
+export default function CanetasParaguaiasModal({ triggerClassName }: CanetasParaguaiasModalProps = {}) {
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [busca, setBusca] = useState("");
@@ -59,10 +63,10 @@ export default function CanetasParaguaiasModal() {
   });
 
   const modalConteudo = isOpen && (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fade-in">
-      <div className="bg-[#0b0e14] border border-rose-900/50 rounded-3xl w-full max-w-6xl max-h-[92vh] shadow-2xl shadow-rose-950/40 flex flex-col overflow-hidden relative">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-2 sm:p-6 bg-black/85 backdrop-blur-md animate-fade-in">
+      <div className="bg-[#0b0e14] border border-rose-900/50 rounded-2xl sm:rounded-3xl w-full max-w-6xl max-h-[94dvh] shadow-2xl shadow-rose-950/40 flex flex-col overflow-hidden relative">
         {/* Topo do Modal */}
-        <div className="px-6 py-5 border-b border-rose-950/80 bg-gradient-to-r from-rose-950/60 via-slate-950 to-slate-950 flex items-center justify-between shrink-0">
+        <div className="px-4 py-3.5 sm:px-6 sm:py-5 border-b border-rose-950/80 bg-gradient-to-r from-rose-950/60 via-slate-950 to-slate-950 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3.5">
             <div className="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0 shadow-md">
               <ShieldAlert className="w-6 h-6 text-rose-400" />
@@ -96,7 +100,7 @@ export default function CanetasParaguaiasModal() {
         </div>
 
         {/* Banner Informativo + Link AnvisaLegis */}
-        <div className="px-6 py-4 bg-slate-900/60 border-b border-slate-800/80 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shrink-0">
+        <div className="px-4 py-3 sm:px-6 sm:py-4 bg-slate-900/60 border-b border-slate-800/80 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 sm:gap-4 shrink-0">
           <div className="flex items-start gap-3">
             <div className="p-2 bg-amber-500/10 border border-amber-500/20 rounded-xl text-amber-400 shrink-0 mt-0.5">
               <Scale className="w-4 h-4" />
@@ -120,7 +124,7 @@ export default function CanetasParaguaiasModal() {
         </div>
 
         {/* Barra de Filtros e Busca */}
-        <div className="px-6 py-3.5 border-b border-slate-800/60 bg-slate-950/40 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0">
+        <div className="px-4 py-3 sm:px-6 sm:py-3.5 border-b border-slate-800/60 bg-slate-950/40 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0">
           <div className="relative flex-1 max-w-md">
             <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
@@ -338,7 +342,10 @@ export default function CanetasParaguaiasModal() {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className="flex items-center gap-1.5 px-3 py-1.5 bg-rose-950/40 hover:bg-rose-900/60 border border-rose-800/60 hover:border-rose-600/80 text-rose-300 hover:text-white text-xs font-semibold rounded-xl transition-all shadow-sm shadow-rose-950/30 group"
+        className={
+          triggerClassName ||
+          "flex items-center gap-1.5 px-3 py-1.5 bg-rose-950/40 hover:bg-rose-900/60 border border-rose-800/60 hover:border-rose-600/80 text-rose-300 hover:text-white text-xs font-semibold rounded-xl transition-all shadow-sm shadow-rose-950/30 group"
+        }
         title="Consultar Resoluções-RE da Anvisa sobre Canetas Paraguaias (T36, Lipoless, Tirzec, etc.)"
       >
         <AlertTriangle className="w-3.5 h-3.5 text-rose-400 group-hover:scale-110 transition-transform" />

@@ -17,7 +17,11 @@ import {
   Download
 } from "lucide-react";
 
-export default function RelatorioPdfModal() {
+interface RelatorioPdfModalProps {
+  triggerClassName?: string;
+}
+
+export default function RelatorioPdfModal({ triggerClassName }: RelatorioPdfModalProps = {}) {
   const [modalAberto, setModalAberto] = useState(false);
   const [loginInput, setLoginInput] = useState("");
   const [senhaInput, setSenhaInput] = useState("");
@@ -110,7 +114,10 @@ export default function RelatorioPdfModal() {
       {/* Botão que substitui o antigo 'GeoJSON' */}
       <button
         onClick={handleAbrirModal}
-        className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-sky-950 to-indigo-950 hover:from-sky-900 hover:to-indigo-900 border border-sky-800/80 text-sky-200 hover:text-white text-xs font-semibold rounded-xl transition-all shadow-sm cursor-pointer"
+        className={
+          triggerClassName ||
+          "flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-sky-950 to-indigo-950 hover:from-sky-900 hover:to-indigo-900 border border-sky-800/80 text-sky-200 hover:text-white text-xs font-semibold rounded-xl transition-all shadow-sm cursor-pointer"
+        }
         title="Gerar relatório analítico de inteligência em PDF (Requer autorização de administrador)"
       >
         <FileText className="w-3.5 h-3.5 text-sky-400" />

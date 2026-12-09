@@ -59,10 +59,10 @@ export default function QuemSomosModal({
   }, [isOpen]);
 
   const modalConteudo = isOpen && (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fade-in">
-      <div className="bg-[#070b14] border border-slate-800 rounded-3xl w-full max-w-5xl max-h-[92vh] shadow-2xl flex flex-col overflow-hidden relative">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-2 sm:p-6 bg-black/85 backdrop-blur-md animate-fade-in">
+      <div className="bg-[#070b14] border border-slate-800 rounded-2xl sm:rounded-3xl w-full max-w-5xl max-h-[94dvh] shadow-2xl flex flex-col overflow-hidden relative">
         {/* Cabeçalho do Modal */}
-        <div className="px-6 py-5 border-b border-slate-800/90 bg-slate-950/90 flex items-center justify-between shrink-0">
+        <div className="px-4 py-3.5 sm:px-6 sm:py-5 border-b border-slate-800/90 bg-slate-950/90 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3.5">
             <img
               src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/icon.svg`}

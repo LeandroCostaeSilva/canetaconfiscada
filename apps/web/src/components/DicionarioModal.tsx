@@ -7,7 +7,11 @@ import { BookOpen, X, Search, ShieldCheck, ArrowRight, Sparkles, Info, AlertTria
 import { ITENS_DICIONARIO_OFICIAIS, ItemDicionario } from "@/lib/dicionarioData";
 import { isMarcaRegularAnvisa } from "@/lib/marcaUtils";
 
-export default function DicionarioModal() {
+interface DicionarioModalProps {
+  triggerClassName?: string;
+}
+
+export default function DicionarioModal({ triggerClassName }: DicionarioModalProps = {}) {
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [busca, setBusca] = useState("");
@@ -37,10 +41,10 @@ export default function DicionarioModal() {
   const termosFora = termosFiltrados.filter((t) => t.categoria === "peptideo_fora_nucleo");
 
   const modalConteudo = isOpen && (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fade-in">
-      <div className="bg-[#070b14] border border-slate-800 rounded-3xl w-full max-w-5xl max-h-[92vh] shadow-2xl flex flex-col overflow-hidden relative">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-2 sm:p-6 bg-black/85 backdrop-blur-md animate-fade-in">
+      <div className="bg-[#070b14] border border-slate-800 rounded-2xl sm:rounded-3xl w-full max-w-5xl max-h-[94dvh] shadow-2xl flex flex-col overflow-hidden relative">
         {/* Topo do Modal */}
-        <div className="px-6 py-5 border-b border-slate-800/90 bg-slate-950/80 flex items-center justify-between shrink-0">
+        <div className="px-4 py-3.5 sm:px-6 sm:py-5 border-b border-slate-800/90 bg-slate-950/80 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3.5">
             <img
               src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/icon.svg`}
@@ -315,7 +319,10 @@ export default function DicionarioModal() {
       {/* Botão de Ação Rápida na Barra Superior */}
       <button
         onClick={() => setIsOpen(true)}
-        className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white text-xs font-medium rounded-xl transition-colors cursor-pointer"
+        className={
+          triggerClassName ||
+          "flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white text-xs font-medium rounded-xl transition-colors cursor-pointer"
+        }
         title="Dicionário de Termos: Núcleo GLP-1 vs Peptídeos Fora do Núcleo"
       >
         <BookOpen className="w-3.5 h-3.5 text-sky-400" />

@@ -172,7 +172,7 @@ export default async function EventoPage({ params }: PageProps) {
                       Princípio Ativo: <span className="text-slate-300 font-medium">{p.principio_ativo}</span>
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] pt-1">
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         <span
                           className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
                             p.categoria === "nucleo_glp1"
@@ -203,7 +203,7 @@ export default async function EventoPage({ params }: PageProps) {
                         )}
                       </div>
                       {p.situacao && (
-                        <span className="text-amber-400/90 text-right max-w-[200px] truncate">{p.situacao}</span>
+                        <span className="text-amber-400/90 text-left sm:text-right break-words">{p.situacao}</span>
                       )}
                     </div>
                     {citaMarcaRegular && (

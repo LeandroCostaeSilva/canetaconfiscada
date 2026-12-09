@@ -26,6 +26,9 @@ import {
   Loader2,
   Sparkles,
   Dna,
+  SlidersHorizontal,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 import { EventoExibicao, CamadaEvento, CategoriaProduto, DensidadeEstado } from "@/types";
 import { DADOS_UFS_BRASIL } from "./dadosBrasilGeo";
@@ -57,11 +60,14 @@ export default function MapaBrasil() {
     setTimeout(() => setCopiouUrlIndex(null), 2500);
   };
 
-  // Zoom e Pan no SVG
+  // Zoom e Pan no SVG (Desktop Mouse + Mobile Touch)
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const dragStart = useRef({ x: 0, y: 0 });
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const [mobileFiltrosAberto, setMobileFiltrosAberto] = useState(false);
+  const [mobileLegendaAberta, setMobileLegendaAberta] = useState(false);
 
   // Carregar eventos da API (ou snapshot estático no GitHub Pages)
   useEffect(() => {
@@ -297,23 +303,299 @@ export default function MapaBrasil() {
 
   const handleMouseUp = () => setIsDragging(false);
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length === 1) {
+      const t = e.touches[0];
+      setIsDragging(true);
+      touchStart.current = { x: t.clientX - pan.x, y: t.clientY - pan.y };
+    }
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (isDragging && touchStart.current && e.touches.length === 1) {
+      const t = e.touches[0];
+      setPan({
+        x: t.clientX - touchStart.current.x,
+        y: t.clientY - touchStart.current.y,
+      });
+    }
+  };
+
+  const handleTouchEnd = () => {
+    setIsDragging(false);
+    touchStart.current = null;
+  };
+
   const resetZoomPan = () => {
     setZoom(1);
     setPan({ x: 0, y: 0 });
   };
 
+  const filtrosAtivosQtd = [
+    filtroCamada !== "todas",
+    filtroCategoria !== "todas",
+    filtroPrincipio !== "todos",
+    filtroUf !== "todas",
+    busca.trim() !== "",
+  ].filter(Boolean).length;
+
+  const limparFiltros = () => {
+    setFiltroCamada("todas");
+    setFiltroCategoria("todas");
+    setFiltroPrincipio("todos");
+    setFiltroUf("todas");
+    setBusca("");
+  };
+
   return (
     <div className="relative w-full h-full bg-[#070b12] overflow-hidden flex select-none">
-      {/* Botão Oficial Flutuante: Quem Somos (Posição Superior da Tela do Lado Direito do Mapa Brasil) */}
-      <div className="absolute top-4 right-4 z-40 pointer-events-auto">
+      {/* Botão Oficial Flutuante: Quem Somos (Desktop Web) */}
+      <div className="hidden md:block absolute top-4 right-4 z-40 pointer-events-auto">
         <QuemSomosModal
           variant="map-floating"
           triggerClassName="flex items-center gap-2 px-3.5 py-2 bg-slate-950/95 hover:bg-slate-900 active:bg-slate-850 border border-sky-500/60 hover:border-sky-400 text-sky-200 hover:text-white rounded-2xl text-xs font-bold shadow-2xl shadow-sky-950/60 backdrop-blur-xl transition-all duration-200 cursor-pointer group"
         />
       </div>
 
-      {/* Barra de Filtros e Controles Superiores */}
-      <div className="absolute top-4 left-4 right-36 sm:right-40 z-30 flex flex-wrap items-center justify-between gap-3 pointer-events-none">
+      {/* BARRA COMPACTA MOBILE (< md) + PAINEL EXPANSÍVEL DE FILTROS */}
+      <div className="md:hidden absolute top-3 left-3 right-3 z-30 flex items-center justify-between gap-2 pointer-events-none">
+        {/* Seletor de Modo Compacto */}
+        <div className="flex items-center gap-1 bg-slate-950/95 p-1 rounded-xl border border-slate-800 shadow-xl backdrop-blur-md pointer-events-auto">
+          <button
+            type="button"
+            onClick={() => setModoVisualizacao("marcadores")}
+            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
+              modoVisualizacao === "marcadores"
+                ? "bg-sky-600 text-white shadow-sm"
+                : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            <MapPin className="w-3 h-3" />
+            <span>Pontos</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setModoVisualizacao("coropletico")}
+            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
+              modoVisualizacao === "coropletico"
+                ? "bg-rose-600 text-white shadow-sm"
+                : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            <Flame className="w-3 h-3" />
+            <span>Por UF</span>
+          </button>
+        </div>
+
+        {/* Botão Filtros + Contador Mobile */}
+        <div className="flex items-center gap-1.5 pointer-events-auto">
+          <button
+            type="button"
+            onClick={() => setMobileFiltrosAberto((v) => !v)}
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold shadow-xl backdrop-blur-md cursor-pointer transition-colors ${
+              mobileFiltrosAberto || filtrosAtivosQtd > 0
+                ? "bg-sky-950/95 border-sky-500/70 text-sky-200"
+                : "bg-slate-950/95 border-slate-800 text-slate-200"
+            }`}
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5 text-sky-400" />
+            <span>Filtros</span>
+            {filtrosAtivosQtd > 0 && (
+              <span className="px-1.5 py-0.2 rounded-full bg-sky-500 text-slate-950 text-[10px] font-bold">
+                {filtrosAtivosQtd}
+              </span>
+            )}
+            {mobileFiltrosAberto ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+          </button>
+
+          <div className="flex items-center gap-1.5 bg-slate-950/95 px-2.5 py-1.5 rounded-xl border border-slate-800 text-[11px] text-slate-200 font-semibold shadow-xl backdrop-blur-md">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>{eventosFiltrados.length}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Painel Expansível de Filtros Mobile (< md) */}
+      {mobileFiltrosAberto && (
+        <div className="md:hidden absolute top-14 left-3 right-3 z-40 bg-slate-950/98 border border-slate-700/80 rounded-2xl p-3.5 shadow-2xl backdrop-blur-xl space-y-3 max-h-[68dvh] overflow-y-auto animate-fade-in">
+          {/* Busca Mobile */}
+          <div className="relative">
+            <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={busca}
+              onChange={(e) => setBusca(e.target.value)}
+              placeholder="Buscar cidade, marca, produto, peptídeo..."
+              className="w-full pl-8 pr-8 py-2 bg-slate-900 border border-slate-800 text-slate-100 placeholder-slate-500 text-xs rounded-xl focus:outline-none focus:border-sky-500"
+            />
+            {busca && (
+              <button
+                type="button"
+                onClick={() => setBusca("")}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+
+          {/* Camada Mobile */}
+          {modoVisualizacao === "marcadores" && (
+            <div className="space-y-1.5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Camada Fiscal</span>
+              <div className="grid grid-cols-2 gap-1.5 text-xs">
+                {[
+                  { id: "todas", label: `Todas (${eventos.length})`, active: "bg-slate-800 text-white border-slate-600" },
+                  { id: "fisica", label: "Físicas", active: "bg-rose-950 text-rose-300 border-rose-700" },
+                  { id: "regulatoria", label: "Regulatórias", active: "bg-amber-950 text-amber-300 border-amber-700" },
+                  { id: "judicial", label: "Judiciais", active: "bg-indigo-950 text-indigo-300 border-indigo-700" },
+                ].map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => setFiltroCamada(c.id)}
+                    className={`px-2.5 py-1.5 rounded-lg border text-left transition-colors cursor-pointer ${
+                      filtroCamada === c.id ? c.active : "bg-slate-900 border-slate-800 text-slate-400"
+                    }`}
+                  >
+                    {c.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Categoria Química Mobile */}
+          <div className="space-y-1.5">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Categoria & Recorte</span>
+            <div className="grid grid-cols-2 gap-1.5 text-xs">
+              <button
+                type="button"
+                onClick={() => setFiltroCategoria("todas")}
+                className={`px-2.5 py-1.5 rounded-lg border text-left cursor-pointer ${
+                  filtroCategoria === "todas"
+                    ? "bg-slate-800 text-white border-slate-600"
+                    : "bg-slate-900 border-slate-800 text-slate-400"
+                }`}
+              >
+                Todas ({eventos.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setFiltroCategoria("nucleo_glp1")}
+                className={`px-2.5 py-1.5 rounded-lg border text-left cursor-pointer ${
+                  filtroCategoria === "nucleo_glp1"
+                    ? "bg-sky-950 text-sky-300 border-sky-700"
+                    : "bg-slate-900 border-slate-800 text-slate-400"
+                }`}
+              >
+                Núcleo GLP-1 ({contagemGlp1})
+              </button>
+              <button
+                type="button"
+                onClick={() => setFiltroCategoria("peptideo_fora_nucleo")}
+                className={`px-2.5 py-1.5 rounded-lg border text-left cursor-pointer ${
+                  filtroCategoria === "peptideo_fora_nucleo"
+                    ? "bg-purple-950 text-purple-300 border-purple-700"
+                    : "bg-slate-900 border-slate-800 text-slate-400"
+                }`}
+              >
+                Fora Núcleo ({contagemPeptideos})
+              </button>
+              <button
+                type="button"
+                onClick={() => setFiltroPrincipio(filtroPrincipio === "paraguaias" ? "todos" : "paraguaias")}
+                className={`px-2.5 py-1.5 rounded-lg border text-left cursor-pointer ${
+                  filtroPrincipio === "paraguaias"
+                    ? "bg-amber-950 text-amber-300 border-amber-700"
+                    : "bg-slate-900 border-slate-800 text-slate-400"
+                }`}
+              >
+                Paraguaias ({contagemParaguaias})
+              </button>
+            </div>
+          </div>
+
+          {/* Seletores Fármaco e UF Mobile */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <select
+              value={filtroPrincipio}
+              onChange={(e) => setFiltroPrincipio(e.target.value)}
+              className="w-full px-3 py-2 bg-slate-900 border border-slate-800 text-slate-200 text-xs rounded-xl focus:outline-none focus:border-sky-500"
+            >
+              <option value="todos">Todos os Fármacos / Peptídeos</option>
+              <option value="paraguaias">★ Todas as Canetas Paraguaias ({contagemParaguaias})</option>
+              <optgroup label="Marcas Paraguaias (ANVISA)">
+                <option value="t36">T36 / J36 (RE 3.626)</option>
+                <option value="lipoless">Lipoless / Lipoless MD (RE 690)</option>
+                <option value="tirzec">Tirzec (RE 641)</option>
+                <option value="gluconex">Gluconex (RE 1.519)</option>
+                <option value="tirzedral">Tirzedral (RE 1.519)</option>
+                <option value="tg">TG / T.G. (RE 214)</option>
+                <option value="synedica">Synedica (RE 214)</option>
+                <option value="rapha">Rapha (RE 2.238)</option>
+                <option value="slimex">Slimex (RE 1.847)</option>
+                <option value="tirzemax">Tirzemax (RE 2.238)</option>
+                <option value="tz gold">TZ Gold (RE 4.622)</option>
+                <option value="retagen">Retagen / Liberty Pharma (RE 4.035)</option>
+                <option value="ayus genetics">Ayus Genetics (RE 4.622)</option>
+              </optgroup>
+              <optgroup label="Núcleo GLP-1">
+                <option value="semaglutida">Semaglutida</option>
+                <option value="tirzepatida">Tirzepatida</option>
+                <option value="retatrutida">Retatrutida</option>
+                <option value="cagrilintida">Cagrilintida / CagriSema</option>
+                <option value="liraglutida">Liraglutida</option>
+                <option value="dulaglutida">Dulaglutida</option>
+              </optgroup>
+              <optgroup label="Peptídeos Fora do Núcleo">
+                <option value="bpc-157">BPC-157</option>
+                <option value="tb-500">TB-500</option>
+                <option value="ghk-cu">GHK-Cu</option>
+                <option value="mots-c">MOTS-c</option>
+                <option value="aod-9604">AOD-9604</option>
+                <option value="cjc-1295">CJC-1295 / Ipamorelin</option>
+                <option value="melanotan">Melanotan II</option>
+                <option value="peptideos diversos">Peptídeos Sintéticos Diversos</option>
+                <option value="esteroides anabolizantes">Esteroides Anabolizantes</option>
+              </optgroup>
+            </select>
+
+            <select
+              value={filtroUf}
+              onChange={(e) => setFiltroUf(e.target.value)}
+              className="w-full px-3 py-2 bg-slate-900 border border-slate-800 text-slate-200 text-xs rounded-xl focus:outline-none focus:border-sky-500"
+            >
+              <option value="todas">Todas as UFs (27 Estados)</option>
+              {DADOS_UFS_BRASIL.map((u) => (
+                <option key={u.sigla} value={u.sigla}>
+                  {u.sigla} - {u.nome}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
+            <button
+              type="button"
+              onClick={limparFiltros}
+              className="px-3 py-1.5 text-xs text-slate-400 hover:text-white bg-slate-900 border border-slate-800 rounded-xl cursor-pointer"
+            >
+              Limpar filtros
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileFiltrosAberto(false)}
+              className="px-4 py-1.5 text-xs font-semibold text-white bg-sky-600 hover:bg-sky-500 rounded-xl cursor-pointer"
+            >
+              Ver {eventosFiltrados.length} no mapa
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Barra de Filtros e Controles Superiores (Desktop Web md+) */}
+      <div className="hidden md:flex absolute top-4 left-4 right-40 z-30 flex-wrap items-center justify-between gap-3 pointer-events-none">
         {/* Controles de Modo & Camadas */}
         <div className="flex flex-wrap items-center gap-2 bg-slate-950/90 p-1.5 rounded-2xl border border-slate-800 shadow-2xl backdrop-blur-md pointer-events-auto">
           <button
@@ -563,7 +845,7 @@ export default function MapaBrasil() {
       </div>
 
       {/* Botões Flutuantes de Zoom e Reset */}
-      <div className="absolute bottom-6 left-6 z-30 flex flex-col gap-1.5 bg-slate-950/90 p-1.5 rounded-2xl border border-slate-800 shadow-2xl backdrop-blur-md">
+      <div className="absolute bottom-3 left-3 md:bottom-6 md:left-6 z-30 flex flex-col gap-1 bg-slate-950/90 p-1 sm:p-1.5 rounded-2xl border border-slate-800 shadow-2xl backdrop-blur-md">
         <button
           onClick={() => setZoom((z) => Math.min(z + 0.25, 2.5))}
           className="p-2 text-slate-300 hover:text-white hover:bg-slate-850 rounded-xl transition-colors cursor-pointer"
@@ -587,8 +869,63 @@ export default function MapaBrasil() {
         </button>
       </div>
 
+      {/* Resumo UF Selecionada no Mobile (Modo Coroplético / Toque) */}
+      {modoVisualizacao === "coropletico" && filtroUf !== "todas" && (
+        <div className="md:hidden absolute bottom-16 left-16 right-3 z-30 bg-slate-950/95 border border-sky-700/70 rounded-xl p-3 shadow-2xl backdrop-blur-md text-xs space-y-1">
+          <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-1">
+            <span className="font-bold text-white">
+              {DADOS_UFS_BRASIL.find((u) => u.sigla === filtroUf)?.nome || filtroUf} ({filtroUf})
+            </span>
+            <button
+              type="button"
+              onClick={() => setFiltroUf("todas")}
+              className="text-[10px] text-sky-400 underline cursor-pointer"
+            >
+              Limpar UF
+            </button>
+          </div>
+          <div className="flex items-center justify-between text-[11px] text-slate-300">
+            <span>{densidadePorUf[filtroUf]?.apreensoes || 0} ocorrência(s)</span>
+            <span className="font-mono font-bold text-sky-300">
+              {(densidadePorUf[filtroUf]?.unidades || 0).toLocaleString("pt-BR")} un
+            </span>
+          </div>
+        </div>
+      )}
+
+      {/* Botão Legenda Compacta Mobile (< md) */}
+      <div className="md:hidden absolute bottom-3 right-3 z-30 flex flex-col items-end gap-2">
+        {mobileLegendaAberta && (
+          <div className="bg-slate-950/95 border border-slate-800 rounded-2xl p-3 shadow-2xl backdrop-blur-md text-[11px] space-y-1.5 min-w-[195px] animate-fade-in">
+            {modoVisualizacao === "marcadores" ? (
+              <>
+                <div className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-rose-500"></span><span className="text-slate-200">Apreensão Física</span></div>
+                <div className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-amber-500"></span><span className="text-slate-200">Medida Regulatória</span></div>
+                <div className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-indigo-500"></span><span className="text-slate-200">Mandado Judicial</span></div>
+                <div className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-purple-500"></span><span className="text-purple-300">Peptídeos Fora Núcleo</span></div>
+              </>
+            ) : (
+              <>
+                <div className="flex items-center gap-2"><span className="w-3 h-3 rounded bg-rose-600"></span><span className="text-slate-200">Crítica (&gt;2.500 un)</span></div>
+                <div className="flex items-center gap-2"><span className="w-3 h-3 rounded bg-orange-600"></span><span className="text-slate-200">Alta (&gt;1.000 un)</span></div>
+                <div className="flex items-center gap-2"><span className="w-3 h-3 rounded bg-sky-600"></span><span className="text-slate-200">Moderada (Ativa)</span></div>
+                <div className="flex items-center gap-2"><span className="w-3 h-3 rounded bg-slate-800"></span><span className="text-slate-400">Sem Registro</span></div>
+              </>
+            )}
+          </div>
+        )}
+        <button
+          type="button"
+          onClick={() => setMobileLegendaAberta((v) => !v)}
+          className="px-3 py-1.5 bg-slate-950/90 border border-slate-800 text-slate-300 text-[11px] font-semibold rounded-xl shadow-xl backdrop-blur-md flex items-center gap-1.5 cursor-pointer"
+        >
+          <Layers className="w-3.5 h-3.5 text-sky-400" />
+          <span>Legenda</span>
+        </button>
+      </div>
+
       {/* Badge de Total de Ocorrências Ativas */}
-      <div className="absolute bottom-6 right-6 z-20 hidden sm:flex items-center gap-2 bg-slate-950/80 px-3 py-1.5 rounded-xl border border-slate-800 text-xs text-slate-400 backdrop-blur-md">
+      <div className="absolute bottom-6 right-6 z-20 hidden md:flex items-center gap-2 bg-slate-950/80 px-3 py-1.5 rounded-xl border border-slate-800 text-xs text-slate-400 backdrop-blur-md">
         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         <span>
           <strong className="text-white">{eventosFiltrados.length}</strong> evento(s) filtrado(s) em todo o Brasil
@@ -600,10 +937,13 @@ export default function MapaBrasil() {
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
-        className="flex-1 w-full h-full relative flex items-center justify-center cursor-grab active:cursor-grabbing bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:28px_28px] overflow-hidden"
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        className="flex-1 w-full h-full relative flex items-center justify-center cursor-grab active:cursor-grabbing touch-none bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:28px_28px] overflow-hidden"
       >
         {loading ? (
-          <div className="flex flex-col items-center gap-3 text-slate-400">
+          <div className="flex flex-col items-center gap-3 text-slate-400 px-4 text-center">
             <Loader2 className="w-8 h-8 animate-spin text-sky-400" />
             <span className="text-xs font-mono">Carregando malha territorial e ocorrências fiscais...</span>
           </div>
@@ -613,7 +953,7 @@ export default function MapaBrasil() {
               transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
               transition: isDragging ? "none" : "transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
             }}
-            className="relative w-[780px] h-[780px] flex items-center justify-center"
+            className="relative w-[min(92vw,520px)] h-[min(92vw,520px)] sm:w-[640px] sm:h-[640px] lg:w-[780px] lg:h-[780px] flex items-center justify-center shrink-0"
           >
             <svg
               viewBox="0 0 800 800"
@@ -912,9 +1252,9 @@ export default function MapaBrasil() {
         </div>
       </div>
 
-      {/* DRAWER LATERAL DE DETALHES DO EVENTO SELECIONADO */}
+      {/* DRAWER LATERAL DE DETALHES DO EVENTO SELECIONADO (Tela cheia no mobile, sidebar no desktop) */}
       {eventoSelecionado && (
-        <aside className="w-full sm:w-96 bg-slate-950/95 border-l border-slate-800 p-6 flex flex-col justify-between shadow-2xl backdrop-blur-xl overflow-y-auto animate-fade-in z-40 relative">
+        <aside className="fixed inset-0 sm:static sm:inset-auto w-full sm:w-96 h-full bg-slate-950/98 sm:bg-slate-950/95 border-l border-slate-800 p-4 sm:p-6 flex flex-col justify-between shadow-2xl backdrop-blur-xl overflow-y-auto animate-fade-in z-50 sm:z-40 relative">
           {/* Botão de Fechamento Flutuante Rápido */}
           <button
             onClick={() => setEventoSelecionado(null)}
@@ -1001,9 +1341,9 @@ export default function MapaBrasil() {
                       key={i}
                       className="p-3 bg-slate-900/80 border border-slate-800 rounded-xl text-xs space-y-1.5"
                     >
-                      <div className="flex items-start justify-between gap-2">
-                        <span className="font-semibold text-slate-200">{p.nome}</span>
-                        <div className="flex items-center gap-1.5 shrink-0">
+                      <div className="flex flex-col gap-1.5">
+                        <span className="font-semibold text-slate-200 leading-snug">{p.nome}</span>
+                        <div className="flex flex-wrap items-center gap-1.5">
                           <span
                             className={`px-1.5 py-0.5 rounded text-[10px] font-semibold shrink-0 ${
                               p.categoria === "nucleo_glp1"
