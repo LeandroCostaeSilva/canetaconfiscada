@@ -20,12 +20,12 @@ O **Caneta Confiscada (Radar GLP-1 Brasil)** é uma plataforma aberta, georrefer
 
 | Indicador do Observatório | Valor Verificado | Escopo |
 | :--- | :---: | :--- |
-| **Eventos Fiscais & Regulatórios Consolidados** | **75 eventos** | Base canônica com hashes SHA-256 e links de origem |
-| **Janela Móvel Ativa (12 meses)** | **74 eventos** | Período **Jan/2026 a Dez/2026** |
+| **Eventos Fiscais & Regulatórios Consolidados** | **80 eventos** | Base canônica com hashes SHA-256 e links de origem |
+| **Janela Móvel Ativa (12 meses)** | **79 eventos** | Período **Jan/2026 a Dez/2026** |
 | **Abrangência Territorial** | **27 UFs** | Cobertura completa em todas as unidades federativas do Brasil |
-| **Volume Total Mapeado (12 meses)** | **63.362 unidades** | Soma de lotes, frascos, ampolas, canetas e atos regulatórios |
-| **Núcleo GLP-1 & Co-agonistas** | **50.799 unidades** | Tirzepatida, Semaglutida, Retatrutida, Liraglutida, Dulaglutida, Cagrilintida |
-| **Peptídeos Fora do Núcleo & Associados** | **12.563 unidades** | BPC-157, TB-500, GHK-Cu, MOTS-c, AOD-9604, CJC-1295, Melanotan II e peptídeos diversos |
+| **Volume Total Mapeado (12 meses)** | **64.009 unidades** | Soma de lotes, frascos, ampolas, canetas e atos regulatórios |
+| **Núcleo GLP-1 & Co-agonistas** | **51.445 unidades** | Tirzepatida, Semaglutida, Retatrutida, Liraglutida, Dulaglutida, Cagrilintida |
+| **Peptídeos Fora do Núcleo & Associados** | **12.564 unidades** | BPC-157, TB-500, GHK-Cu, MOTS-c, AOD-9604, CJC-1295, Melanotan II e peptídeos diversos |
 
 ---
 

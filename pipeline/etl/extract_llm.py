@@ -39,6 +39,8 @@ class ExtractorEngine:
             ("campinas", "Campinas", "SP"),
             ("viracopos", "Campinas", "SP"),
             ("vargem", "Vargem", "SP"),
+            ("são josé dos campos", "São José dos Campos", "SP"),
+            ("ji-paraná", "Ji-Paraná", "RO"),
             ("joinville", "Joinville", "SC"),
             ("paulo lopes", "Paulo Lopes", "SC"),
             ("manaus", "Manaus", "AM"),
@@ -113,6 +115,10 @@ class ExtractorEngine:
             ("tirzemax", "Tirzemax", "tirzepatida", "Tirzemax 15mg Caneta", "Resolução-RE ANVISA nº 2.238"),
             ("tz gold", "TZ Gold", "tirzepatida", "TZ Gold 20mg/0,6mL Irregular", "Resolução-RE ANVISA nº 4.622"),
             ("retagen", "Retagen", "retatrutida", "Retagen 40mg Injetável", "Resolução-RE ANVISA nº 4.035"),
+            ("ayus genetics", "Ayus Genetics", "retatrutida", "Retatrutide / GHK-Cu Ayus Genetics Irregular", "Resolução-RE ANVISA nº 4.622"),
+            ("liberty pharma", "Liberty Pharma", "retatrutida", "Liberty Pharma Peptídeos/Retatrutida Irregular", "Resolução-RE ANVISA nº 4.035"),
+            ("r.t. 120", "RT 120", "retatrutida", "R.T. 120 Caneta Clandestina Paraguai", "Operação Alcance Regulatório / Sem Registro ANVISA"),
+            ("rt 120", "RT 120", "retatrutida", "RT 120 Caneta Clandestina Paraguai", "Operação Alcance Regulatório / Sem Registro ANVISA"),
         ]
 
         marcas_encontradas = set()
@@ -306,7 +312,7 @@ class ExtractorEngine:
                 "unidade_quantidade": "frasco_liofilizado"
             })
 
-        # Captura peptídeos sintéticos diversos quando quantificados explicitamente no texto
+        # Captura peptídeos sintéticos diversos quando quantificados explicitamente no texto ou mencionados em lote
         pep_match = re.search(r"(\d+[\.\d]*)\s*(?:unidades|frascos|ampolas)?\s*(?:de\s+)?pept[íi]deos", texto_limpo, re.IGNORECASE)
         if pep_match:
             qtd_pep = int(pep_match.group(1).replace(".", ""))
@@ -319,6 +325,17 @@ class ExtractorEngine:
                 "forma_farmaceutica": "frasco_liofilizado",
                 "quantidade": qtd_pep,
                 "unidade_quantidade": "frasco_liofilizado"
+            })
+        elif "peptídeos sintéticos" in texto_lower or "peptideos sinteticos" in texto_lower:
+            produtos.append({
+                "descricao_original": "Peptídeos Sintéticos Irregulares sem Registro ANVISA",
+                "principio_ativo": "peptideos diversos",
+                "marca": "Contrabando / Sem Registro",
+                "categoria": "peptideo_fora_nucleo",
+                "situacao": ["sem_registro", "proibido_uso_humano"],
+                "forma_farmaceutica": "frasco_liofilizado",
+                "quantidade": 1,
+                "unidade_quantidade": "lote_apreendido"
             })
 
         if not produtos:

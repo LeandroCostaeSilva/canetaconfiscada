@@ -17,7 +17,7 @@ const JANELA_12_MESES = [
 ];
 const DATA_CORTE_12_MESES = "2026-01-01";
 const REGEX_CANETAS_PARAGUAIAS =
-  /t36|j36|lipoless|tirzec|gluconex|glucone|tirzedral|tirzedra|\btg\b|synedica|rapha|slimex|tirzepatide there|tirzemax/i;
+  /t36|j36|lipoless|tirzec|gluconex|glucone|tirzedral|tirzedra|\bt\.?\s?g\.?\b|synedica|rapha|slimex|tirzepatide there|tirzemax|tz gold|retagen|liberty pharma|ayus genetics|\br\.?\s?t\.?\s?120\b/i;
 
 function isCanetaParaguaia(produto) {
   const texto = `${produto.nome || ""} ${produto.marca || ""} ${produto.principio_ativo || ""} ${produto.situacao || ""}`;

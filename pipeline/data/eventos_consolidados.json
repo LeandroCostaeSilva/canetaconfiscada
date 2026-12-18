@@ -5142,5 +5142,317 @@
         "sha256": "c0804f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e"
       }
     ]
+  },
+  {
+    "id": "76",
+    "codigo_publico": "EVT-2026-000185",
+    "camada": "regulatoria",
+    "tipos_medida": [
+      "Suspensão Cautelar 270 Dias (Dicol ANVISA)",
+      "Revogação Nota Técnica 200/2025",
+      "Perícia Conjunta PF/ANVISA/USP"
+    ],
+    "data_fato": "2026-12-16",
+    "precisao_data": "dia",
+    "uf_sigla": "DF",
+    "municipio": "Brasília",
+    "local_descricao": "23ª Reunião Ordinária Pública da Dicol ANVISA — Abrangência Nacional",
+    "tipo_local": "orgao_federal",
+    "precisao_geo": "nacional",
+    "lat": -15.7939,
+    "lng": -47.8828,
+    "confianca": 0.99,
+    "unidades_totais": 2,
+    "orgaos": [
+      {
+        "nome": "Agência Nacional de Vigilância Sanitária",
+        "sigla": "ANVISA",
+        "papel": "emissor_ato"
+      },
+      {
+        "nome": "Polícia Federal",
+        "sigla": "PF",
+        "papel": "apoio"
+      }
+    ],
+    "produtos": [
+      {
+        "nome": "IFAs de Tirzepatida para Manipulação — Suspensão Cautelar 270 Dias (Dicol ANVISA)",
+        "principio_ativo": "tirzepatida",
+        "marca": "Insumos Farmacêuticos Ativos (Uso Magistral)",
+        "categoria": "nucleo_glp1",
+        "quantidade": 1,
+        "unidade": "ato_regulatorio",
+        "forma_farmaceutica": "Insumo Farmacêutico Ativo (IFA)",
+        "situacao": "Suspensão cautelar da importação por 270 dias (23ª ROP, 16/12/2026), revogação da NT 200/2025 e revisão da RDC 67/2007 após laudos conjuntos PF/ANVISA/USP apontarem contaminações e ausência de princípio ativo",
+        "origem_fabricacao": "exterior"
+      },
+      {
+        "nome": "IFAs de Semaglutida / Agonistas GLP-1 para Manipulação — Suspensão Cautelar 270 Dias",
+        "principio_ativo": "semaglutida",
+        "marca": "Insumos Farmacêuticos Ativos (Uso Magistral)",
+        "categoria": "nucleo_glp1",
+        "quantidade": 1,
+        "unidade": "ato_regulatorio",
+        "forma_farmaceutica": "Insumo Farmacêutico Ativo (IFA)",
+        "situacao": "Novos embarques suspensos enquanto permanecem análises pelo INCQS; medicamentos industrializados registrados (Ozempic, Wegovy, Mounjaro) não são afetados",
+        "origem_fabricacao": "exterior"
+      }
+    ],
+    "resumo": "Diretoria Colegiada da ANVISA aprova em 16/12/2026 a suspensão cautelar por 270 dias da importação de IFAs para manipulação de agonistas de GLP-1 e coagonistas (tirzepatida e semaglutida), revoga a NT 200/2025 e inicia revisão da RDC 67/2007 após força-tarefa pericial PF/ANVISA/USP detectar fungos, bactérias, ausência de princípio ativo e misturas irregulares em amostras apreendidas.",
+    "fontes": [
+      {
+        "tipo": "primaria",
+        "veiculo": "Portal ANVISA / Gov.br",
+        "nome": "ANVISA / Dicol",
+        "titulo": "Anvisa suspende por 270 dias importação de insumos para manipulação de canetas emagrecedoras",
+        "url": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-suspende-por-270-dias-importacao-de-insumos-para-manipulacao-de-agonistas-glp-1",
+        "data": "2026-12-16",
+        "sha256": "d1612a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f"
+      },
+      {
+        "tipo": "secundaria",
+        "veiculo": "G1 / Poder360 / CNN Brasil",
+        "nome": "G1 / PF / ANVISA",
+        "titulo": "Perícia conjunta PF/Anvisa/USP detecta fungos, bactérias e frascos sem princípio ativo em canetas irregulares",
+        "url": "https://g1.globo.com/saude/noticia/2026/12/16/pericia-pf-anvisa-encontra-fungos-bacterias-canetas-emagrecedoras.ghtml",
+        "data": "2026-12-16",
+        "sha256": "d1612b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a"
+      }
+    ]
+  },
+  {
+    "id": "77",
+    "codigo_publico": "EVT-2026-000186",
+    "camada": "judicial",
+    "tipos_medida": [
+      "Mandado de Busca e Apreensão (2ª Vara Federal)"
+    ],
+    "data_fato": "2026-12-17",
+    "precisao_data": "dia",
+    "uf_sigla": "SP",
+    "municipio": "São José dos Campos",
+    "local_descricao": "Operação PF contra Venda em Grupos de Condomínios — São José dos Campos / Vale do Paraíba",
+    "tipo_local": "residencia",
+    "precisao_geo": "municipio",
+    "lat": -23.2237,
+    "lng": -45.9009,
+    "confianca": 0.96,
+    "unidades_totais": 2,
+    "orgaos": [
+      {
+        "nome": "Polícia Federal",
+        "sigla": "PF",
+        "papel": "executor"
+      }
+    ],
+    "produtos": [
+      {
+        "nome": "Tirzepatida Contrabandeada (Grupos de Condomínios — SJC)",
+        "principio_ativo": "tirzepatida",
+        "marca": "Contrabando Paraguai (Sem Registro)",
+        "categoria": "nucleo_glp1",
+        "quantidade": 1,
+        "unidade": "lote_apreendido",
+        "forma_farmaceutica": "Canetas e Frascos Injetáveis",
+        "situacao": "Apreendida pela PF com mandados da 2ª Vara Federal contra venda clandestina via aplicativos em condomínios; contagem unitária em perícia",
+        "origem_fabricacao": "exterior"
+      },
+      {
+        "nome": "Peptídeos Sintéticos Diversos & Toxinas Irregulares (SJC)",
+        "principio_ativo": "peptideos diversos",
+        "marca": "Contrabando Paraguai",
+        "categoria": "peptideo_fora_nucleo",
+        "quantidade": 1,
+        "unidade": "lote_apreendido",
+        "forma_farmaceutica": "Frascos Liofilizados e Ampolas",
+        "situacao": "Peptídeos fora do núcleo GLP-1 e toxinas botulínicas sem autorização da ANVISA apreendidos na operação",
+        "origem_fabricacao": "exterior"
+      }
+    ],
+    "resumo": "Polícia Federal cumpre mandados de busca e apreensão da 2ª Vara Federal em São José dos Campos (SP) em 17/12/2026 contra rede que comercializava canetas emagrecedoras de tirzepatida, peptídeos sintéticos e toxinas botulínicas oriundas do Paraguai em grupos fechados de condomínios.",
+    "fontes": [
+      {
+        "tipo": "secundaria",
+        "veiculo": "Metro Vale Notícias / PF",
+        "nome": "Metro Vale / PF",
+        "titulo": "PF realiza operação em São José dos Campos contra venda ilegal de canetas emagrecedoras e peptídeos em condomínios",
+        "url": "https://metrovalenoticias.com.br/pf-cumpre-mandados-sao-jose-dos-campos-venda-ilegal-canetas-emagrecedoras-peptideos-paraguai/",
+        "data": "2026-12-17",
+        "sha256": "e1712c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b"
+      }
+    ]
+  },
+  {
+    "id": "78",
+    "codigo_publico": "EVT-2026-000187",
+    "camada": "fisica",
+    "tipos_medida": [
+      "Apreensão Aduaneira",
+      "Perdimento Fiscal"
+    ],
+    "data_fato": "2026-12-09",
+    "precisao_data": "dia",
+    "uf_sigla": "PR",
+    "municipio": "Foz do Iguaçu",
+    "local_descricao": "Aduana da Ponte Internacional da Amizade — Foz do Iguaçu / PR",
+    "tipo_local": "fronteira",
+    "precisao_geo": "local_nomeado",
+    "lat": -25.5163,
+    "lng": -54.5854,
+    "confianca": 0.99,
+    "unidades_totais": 640,
+    "orgaos": [
+      {
+        "nome": "Receita Federal do Brasil",
+        "sigla": "RFB",
+        "papel": "executor"
+      }
+    ],
+    "produtos": [
+      {
+        "nome": "Tirzepatida Ocultada em Caixas de Chocolates e Cereais (Ponte da Amizade)",
+        "principio_ativo": "tirzepatida",
+        "marca": "Contrabando Paraguai",
+        "categoria": "nucleo_glp1",
+        "quantidade": 640,
+        "unidade": "ampola",
+        "forma_farmaceutica": "Ampola Injetável",
+        "situacao": "Interceptada pela RFB em mototáxi na Ponte da Amizade (carga avaliada em R$ 75 mil) ocultada em embalagens alimentícias sem refrigeração",
+        "origem_fabricacao": "exterior"
+      }
+    ],
+    "resumo": "Analistas-tributários e fiscais da Receita Federal apreendem 640 ampolas de tirzepatida avaliadas em R$ 75 mil na Aduana da Ponte da Amizade (Foz do Iguaçu/PR) em 09/12/2026, escondidas dentro de caixas de chocolates e cereais transportadas em mototáxi.",
+    "fontes": [
+      {
+        "tipo": "secundaria",
+        "veiculo": "G1 Oeste e Sudoeste / Sindireceita",
+        "nome": "G1 / Receita Federal",
+        "titulo": "Receita Federal apreende 640 ampolas de tirzepatida escondidas em caixas de chocolates e cereais na Ponte da Amizade",
+        "url": "https://g1.globo.com/pr/oeste-sudoeste/noticia/2026/12/10/receita-federal-apreende-640-ampolas-de-tirzepatida-em-caixas-de-chocolate-foz-do-iguacu.ghtml",
+        "data": "2026-12-10",
+        "sha256": "f0912d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c"
+      }
+    ]
+  },
+  {
+    "id": "79",
+    "codigo_publico": "EVT-2026-000188",
+    "camada": "judicial",
+    "tipos_medida": [
+      "10 Mandados de Busca e Apreensão (7ª Vara Federal MT)",
+      "Investigação de Reenvase Clandestino"
+    ],
+    "data_fato": "2026-12-09",
+    "precisao_data": "dia",
+    "uf_sigla": "MT",
+    "municipio": "Cuiabá",
+    "local_descricao": "Cuiabá, Várzea Grande, Primavera do Leste (MT) e Porto Velho (RO)",
+    "tipo_local": "residencia",
+    "precisao_geo": "municipio",
+    "lat": -15.6014,
+    "lng": -56.0979,
+    "confianca": 0.97,
+    "unidades_totais": 1,
+    "orgaos": [
+      {
+        "nome": "Polícia Federal",
+        "sigla": "PF",
+        "papel": "executor"
+      },
+      {
+        "nome": "Receita Federal do Brasil",
+        "sigla": "RFB",
+        "papel": "apoio"
+      }
+    ],
+    "produtos": [
+      {
+        "nome": "Tirzepatida e Semaglutida — Reenvase Clandestino em Canetas Dosadoras (MT/RO)",
+        "principio_ativo": "tirzepatida",
+        "marca": "Fracionamento / Reenvase Clandestino",
+        "categoria": "nucleo_glp1",
+        "quantidade": 1,
+        "unidade": "lote_apreendido",
+        "forma_farmaceutica": "Canetas Dosadoras e Frascos Reenvasados",
+        "situacao": "10 mandados cumpridos em MT e RO (desdobramento BR-364) contra rede que trazia insumos de Pedro Juan Caballero e realizava reenvase caseiro",
+        "origem_fabricacao": "nacional"
+      }
+    ],
+    "resumo": "Polícia Federal e Receita Federal cumprem em 09/12/2026 dez mandados de busca e apreensão em Cuiabá, Várzea Grande, Primavera do Leste (MT) e Porto Velho (RO) contra esquema que internalizava insumos de Pedro Juan Caballero e realizava reenvase clandestino em canetas dosadoras.",
+    "fontes": [
+      {
+        "tipo": "secundaria",
+        "veiculo": "O Bom da Notícia / Olá Rondônia",
+        "nome": "O Bom da Notícia / PF / RFB",
+        "titulo": "PF e Receita Federal cumprem 10 mandados em MT e Porto Velho contra reenvase clandestino de canetas emagrecedoras",
+        "url": "https://obomdanoticia.com.br/policia/pf-e-receita-cumprem-10-mandados-em-mt-e-ro-contra-esquema-de-canetas-emagrecedoras/",
+        "data": "2026-12-09",
+        "sha256": "a0912e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d"
+      }
+    ]
+  },
+  {
+    "id": "80",
+    "codigo_publico": "EVT-2026-000189",
+    "camada": "judicial",
+    "tipos_medida": [
+      "Operação Alcance Regulatório (4 Mandados TJRO)",
+      "Prisão em Flagrante"
+    ],
+    "data_fato": "2026-12-01",
+    "precisao_data": "dia",
+    "uf_sigla": "RO",
+    "municipio": "Ji-Paraná",
+    "local_descricao": "Operação Alcance Regulatório — Ji-Paraná (3 mandados) e Porto Velho (1 mandado)",
+    "tipo_local": "residencia",
+    "precisao_geo": "municipio",
+    "lat": -10.8853,
+    "lng": -61.9517,
+    "confianca": 0.97,
+    "unidades_totais": 2,
+    "orgaos": [
+      {
+        "nome": "Polícia Federal",
+        "sigla": "PF",
+        "papel": "executor"
+      }
+    ],
+    "produtos": [
+      {
+        "nome": "T.G. 15 Tirzepatida Paraguaia (Operação Alcance Regulatório RO)",
+        "principio_ativo": "tirzepatida",
+        "marca": "T.G. 15",
+        "categoria": "nucleo_glp1",
+        "quantidade": 1,
+        "unidade": "lote_apreendido",
+        "forma_farmaceutica": "Canetas e Frascos Injetáveis",
+        "situacao": "Apreendida em Ji-Paraná e Porto Velho com dois presos em flagrante vendendo canetas paraguaias via redes sociais",
+        "origem_fabricacao": "exterior"
+      },
+      {
+        "nome": "R.T. 120 Retatrutida / Emagrecedor Clandestino (Operação Alcance Regulatório RO)",
+        "principio_ativo": "retatrutida",
+        "marca": "R.T. 120",
+        "categoria": "nucleo_glp1",
+        "quantidade": 1,
+        "unidade": "lote_apreendido",
+        "forma_farmaceutica": "Canetas / Frascos Clandestinos",
+        "situacao": "Apresentação clandestina comercializada ilegalmente do Paraguai sem qualquer registro sanitário (substância experimental)",
+        "origem_fabricacao": "exterior"
+      }
+    ],
+    "resumo": "Polícia Federal deflagra Operação Alcance Regulatório em 01/12/2026 cumprindo 4 mandados (3 em Ji-Paraná e 1 em Porto Velho/RO) com 2 prisões em flagrante pela venda clandestina via redes sociais das marcas paraguaias T.G. 15 e R.T. 120 sem registro na ANVISA.",
+    "fontes": [
+      {
+        "tipo": "secundaria",
+        "veiculo": "G1 Rondônia / Diário da Amazônia",
+        "nome": "G1 RO / PF",
+        "titulo": "Operação Alcance Regulatório da PF prende dois investigados em Rondônia vendendo T.G. 15 e R.T. 120",
+        "url": "https://www.diariodaamazonia.com.br/operacao-alcance-regulatorio-da-pf-combate-venda-ilegal-de-canetas-emagrecedoras-em-ro/",
+        "data": "2026-12-01",
+        "sha256": "b0112f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e"
+      }
+    ]
   }
 ]

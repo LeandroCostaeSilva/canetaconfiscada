@@ -123,8 +123,8 @@ export const ITENS_DICIONARIO_OFICIAIS: ItemDicionario[] = [
     ativo: true
   },
   {
-    termo: "TG ou T.G.",
-    detalhes: "Caneta paraguaia de Tirzepatida 15mg (Resolução-RE nº 214 e 690)",
+    termo: "TG ou T.G. (T.G. 15)",
+    detalhes: "Caneta/frasco paraguaio de Tirzepatida 15mg (Resoluções-RE nº 214 e 690; apreendida em São Luís/MA e Operação Alcance Regulatório RO; laudos PF/ANVISA detectaram ausência de princípio ativo)",
     categoria: "nucleo_glp1",
     camada: "marca_irregular",
     ativo: true
@@ -283,6 +283,20 @@ export const ITENS_DICIONARIO_OFICIAIS: ItemDicionario[] = [
   {
     termo: "IFA Tirzepatida / Retatrutida (Condor RE nº 4.422/2026)",
     detalhes: "Insumos farmacêuticos ativos objeto de recolhimento e suspensão nacional pela ANVISA em 12/11/2026",
+    categoria: "nucleo_glp1",
+    camada: "nucleo_principio",
+    ativo: true
+  },
+  {
+    termo: "R.T. 120 (RT 120)",
+    detalhes: "Apresentação clandestina associada à retatrutida/tirzepatida comercializada do Paraguai sem registro (apreendida na Operação Alcance Regulatório da PF em RO)",
+    categoria: "nucleo_glp1",
+    camada: "marca_irregular",
+    ativo: true
+  },
+  {
+    termo: "Suspensão Cautelar IFAs GLP-1 (Dicol ANVISA 16/12/2026 — 270 dias)",
+    detalhes: "Suspensão da importação de IFAs de tirzepatida e semaglutida para manipulação + revogação da NT 200/2025 após laudos PF/ANVISA/USP detectarem fungos, bactérias e frascos sem ativo",
     categoria: "nucleo_glp1",
     camada: "nucleo_principio",
     ativo: true

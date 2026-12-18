@@ -96,7 +96,7 @@ export default function MapaBrasil() {
   // Verificação de marcas paraguaias / clandestinas com ações da ANVISA
   const isMarcaParaguaia = (texto?: string) => {
     if (!texto) return false;
-    return /t36|j36|lipoless|tirzec|gluconex|glucone|tirzedral|tirzedra|\btg\b|synedica|rapha|slimex|tirzepatide there|tirzemax/i.test(texto);
+    return /t36|j36|lipoless|tirzec|gluconex|glucone|tirzedral|tirzedra|\bt\.?\s?g\.?\b|synedica|rapha|slimex|tirzepatide there|tirzemax|tz gold|retagen|liberty pharma|ayus genetics|\br\.?\s?t\.?\s?120\b/i.test(texto);
   };
 
   // Contadores globais de categorias
@@ -539,6 +539,7 @@ export default function MapaBrasil() {
                 <option value="tz gold">TZ Gold (RE 4.622)</option>
                 <option value="retagen">Retagen / Liberty Pharma (RE 4.035)</option>
                 <option value="ayus genetics">Ayus Genetics (RE 4.622)</option>
+                <option value="r.t. 120">R.T. 120 (Op. Alcance Regulatório RO)</option>
               </optgroup>
               <optgroup label="Núcleo GLP-1">
                 <option value="semaglutida">Semaglutida</option>
@@ -748,6 +749,7 @@ export default function MapaBrasil() {
                 <option value="tz gold" className="bg-slate-950 text-slate-200">TZ Gold (RE 4.622)</option>
                 <option value="retagen" className="bg-slate-950 text-slate-200">Retagen / Liberty Pharma (RE 4.035)</option>
                 <option value="ayus genetics" className="bg-slate-950 text-slate-200">Ayus Genetics (RE 4.622)</option>
+                <option value="r.t. 120" className="bg-slate-950 text-slate-200">R.T. 120 (Op. Alcance Regulatório RO)</option>
               </optgroup>
               <optgroup label="Agonistas GLP-1 & Co-agonistas" className="bg-slate-900 text-sky-400">
                 <option value="semaglutida" className="bg-slate-950 text-slate-200">Semaglutida (lotes falsificados: Ozempic/Wegovy)</option>

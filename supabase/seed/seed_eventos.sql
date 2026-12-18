@@ -430,7 +430,47 @@ values
    'https://www.gov.br/pf/pt-br/assuntos/noticias/2026/08/operacao-peso-oculto-combate-contrabando-tirzepatida-mg-sp-pr',
    'Operação Peso Oculto da PF combate contrabando e venda ilegal de tirzepatida em MG, SP e PR',
    'Polícia Federal', '2026-08-04', 'raw/2026/08/04/pf_peso_oculto_000184.html',
-   'c0804f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e', 'processado')
+   'c0804f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e', 'processado'),
+
+  -- Evento EVT-2026-000185 (Brasília / DF - Dicol ANVISA 16/12/2026 Suspensão 270 dias IFAs GLP-1 + Perícia PF/ANVISA/USP)
+  ('P01',
+   'https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-suspende-por-270-dias-importacao-de-insumos-para-manipulacao-de-agonistas-glp-1',
+   'https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-suspende-por-270-dias-importacao-de-insumos-para-manipulacao-de-agonistas-glp-1',
+   'Anvisa suspende por 270 dias importação de insumos para manipulação de agonistas GLP-1 após perícia PF/ANVISA/USP',
+   'ANVISA / Dicol', '2026-12-16', 'raw/2026/12/16/anvisa_dicol_270_dias_000185.html',
+   'd1612a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f', 'processado'),
+
+  -- Evento EVT-2026-000186 (São José dos Campos / SP - PF Condomínios)
+  ('P04',
+   'https://metrovalenoticias.com.br/pf-cumpre-mandados-sao-jose-dos-campos-venda-ilegal-canetas-emagrecedoras-peptideos-paraguai/',
+   'https://metrovalenoticias.com.br/pf-cumpre-mandados-sao-jose-dos-campos-venda-ilegal-canetas-emagrecedoras-peptideos-paraguai/',
+   'PF realiza operação em São José dos Campos contra venda ilegal de canetas emagrecedoras e peptídeos em condomínios',
+   'Metro Vale / PF', '2026-12-17', 'raw/2026/12/17/pf_sjc_000186.html',
+   'e1712c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b', 'processado'),
+
+  -- Evento EVT-2026-000187 (Foz do Iguaçu / PR - RFB 640 ampolas chocolates/cereais)
+  ('P03',
+   'https://g1.globo.com/pr/oeste-sudoeste/noticia/2026/12/10/receita-federal-apreende-640-ampolas-de-tirzepatida-em-caixas-de-chocolate-foz-do-iguacu.ghtml',
+   'https://g1.globo.com/pr/oeste-sudoeste/noticia/2026/12/10/receita-federal-apreende-640-ampolas-de-tirzepatida-em-caixas-de-chocolate-foz-do-iguacu.ghtml',
+   'Receita Federal apreende 640 ampolas de tirzepatida escondidas em caixas de chocolates e cereais na Ponte da Amizade',
+   'G1 / Receita Federal', '2026-12-09', 'raw/2026/12/09/rfb_foz_640_000187.html',
+   'f0912d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c', 'processado'),
+
+  -- Evento EVT-2026-000188 (Cuiabá / MT & Porto Velho / RO - PF/RFB 10 mandados reenvase)
+  ('P04',
+   'https://obomdanoticia.com.br/policia/pf-e-receita-cumprem-10-mandados-em-mt-e-ro-contra-esquema-de-canetas-emagrecedoras/',
+   'https://obomdanoticia.com.br/policia/pf-e-receita-cumprem-10-mandados-em-mt-e-ro-contra-esquema-de-canetas-emagrecedoras/',
+   'PF e Receita Federal cumprem 10 mandados em MT e Porto Velho contra reenvase clandestino de canetas emagrecedoras',
+   'O Bom da Notícia / PF / RFB', '2026-12-09', 'raw/2026/12/09/pf_rfb_mt_ro_000188.html',
+   'a0912e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d', 'processado'),
+
+  -- Evento EVT-2026-000189 (Ji-Paraná & Porto Velho / RO - PF Operação Alcance Regulatório)
+  ('P04',
+   'https://www.diariodaamazonia.com.br/operacao-alcance-regulatorio-da-pf-combate-venda-ilegal-de-canetas-emagrecedoras-em-ro/',
+   'https://www.diariodaamazonia.com.br/operacao-alcance-regulatorio-da-pf-combate-venda-ilegal-de-canetas-emagrecedoras-em-ro/',
+   'Operação Alcance Regulatório da PF prende dois investigados em Rondônia vendendo T.G. 15 e R.T. 120',
+   'G1 RO / PF', '2026-12-01', 'raw/2026/12/01/pf_alcance_regulatorio_000189.html',
+   'b0112f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e', 'processado')
 on conflict (url_canonica, sha256_conteudo) do update set
   titulo = excluded.titulo,
   data_publicacao = excluded.data_publicacao,

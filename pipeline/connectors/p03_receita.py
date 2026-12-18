@@ -61,9 +61,24 @@ class ReceitaFederalConnector(BaseConnector):
             veiculo="Superintendência da RFB 3ª Região Fiscal",
             metadados={"orgao": "Receita Federal", "esfera": "federal", "uf": "CE", "municipio": "Horizonte"}
         )
+        # Evento 7: Aduana da Ponte da Amizade (Foz do Iguaçu / PR - 09 Dezembro 2026 - 640 ampolas tirzepatida)
+        yield DiscoveredItem(
+            url="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/rfb-apreende-640-ampolas-tirzepatida-chocolates-ponte-da-amizade",
+            titulo="Receita Federal apreende 640 ampolas de tirzepatida escondidas em caixas de chocolates e cereais na Ponte da Amizade",
+            data_publicacao=datetime(2026, 12, 9),
+            veiculo="Alfândega da Receita Federal em Foz do Iguaçu",
+            metadados={"orgao": "Receita Federal", "esfera": "federal", "uf": "PR", "municipio": "Foz do Iguaçu"}
+        )
 
     async def fetch(self, item: DiscoveredItem) -> RawDocument:
-        if "viracopos" in item.url:
+        if "640-ampolas" in item.url:
+            conteudo = """
+            RECEITA FEDERAL DO BRASIL - ALFÂNDEGA DE FOZ DO IGUAÇU (PONTE DA AMIZADE)
+            Publicado em 09/12/2026. Local: Foz do Iguaçu/PR - Ponte Internacional da Amizade.
+            Analistas-tributários da Receita Federal apreenderam 640 ampolas de tirzepatida avaliadas em R$ 75 mil
+            escondidas dentro de caixas de chocolates e cereais transportadas em mototáxi oriundo do Paraguai.
+            """.strip().encode("utf-8")
+        elif "viracopos" in item.url:
             conteudo = """
             RECEITA FEDERAL DO BRASIL - ALFÂNDEGA DE VIRACOPOS (CAMPINAS/SP)
             Publicado em 18/03/2026. Local: Campinas/SP - Aeroporto Internacional de Viracopos.

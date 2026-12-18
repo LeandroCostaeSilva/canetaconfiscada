@@ -176,6 +176,18 @@ class DouConnector(BaseConnector):
                 "uf": "DF"
             }
         )
+        # 13. Decisão Dicol ANVISA (16/12/2026) - Suspensão cautelar por 270 dias de IFAs GLP-1 para manipulação + Perícia PF/ANVISA/USP
+        yield DiscoveredItem(
+            url="https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-suspende-por-270-dias-importacao-de-insumos-para-manipulacao-de-agonistas-glp-1",
+            titulo="ANVISA suspende por 270 dias importação de IFAs de agonistas GLP-1 para manipulação após laudos conjuntos PF/ANVISA/USP",
+            data_publicacao=datetime(2026, 12, 16),
+            veiculo="ANVISA / Diretoria Colegiada (23ª ROP 2026)",
+            metadados={
+                "orgao": "ANVISA/Dicol",
+                "principio_ativo": "tirzepatida",
+                "uf": "DF"
+            }
+        )
 
     async def fetch(self, item: DiscoveredItem) -> RawDocument:
         """
@@ -269,6 +281,15 @@ class DouConnector(BaseConnector):
             A Senacon determinou às plataformas Alibaba e AliExpress a proibição e retirada imediata de anúncios de
             canetas aplicadoras/injetoras sem registro sanitário na ANVISA, além de frascos, rótulos e cartuchos
             empregados na falsificação de medicamentos agonistas GLP-1 (tirzepatida e semaglutida).
+            """.strip().encode("utf-8")
+        elif "270-dias" in item.url:
+            conteudo_exemplo = """
+            AGÊNCIA NACIONAL DE VIGILÂNCIA SANITÁRIA — 23ª REUNIÃO ORDINÁRIA PÚBLICA (DICOL)
+            Publicado em: 16/12/2026 | Brasília/DF
+            A Diretoria Colegiada da ANVISA aprovou a suspensão cautelar por 270 dias da importação de Insumos Farmacêuticos Ativos (IFAs)
+            de agonistas GLP-1 e coagonistas (semaglutida e tirzepatida) destinados a farmácias de manipulação, revogou a Nota Técnica 200/2025
+            e determinou revisão das regras da RDC 67/2007 após perícia conjunta PF/ANVISA/USP detectar fungos, bactérias, ausência de princípio ativo
+            e misturas irregulares em canetas clandestinas (incluindo marcas T.G., Tirzedral e retatrutida experimental sem registro mundial).
             """.strip().encode("utf-8")
         elif "4.622" in item.url:
             conteudo_exemplo = """

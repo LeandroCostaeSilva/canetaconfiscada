@@ -125,9 +125,54 @@ class PoliciaFederalConnector(BaseConnector):
             veiculo="Delegacia da PF em São José do Rio Preto / Montes Claros",
             metadados={"orgao": "Polícia Federal", "esfera": "federal", "uf": "MG", "municipio": "Montes Claros"}
         )
+        # Evento 15: Operação Alcance Regulatório (Ji-Paraná e Porto Velho / RO - 01 Dezembro 2026)
+        yield DiscoveredItem(
+            url="https://www.gov.br/pf/pt-br/assuntos/noticias/2026/12/operacao-alcance-regulatorio-rondonia-tg15-rt120",
+            titulo="Operação Alcance Regulatório da PF prende suspeitos em Ji-Paraná e Porto Velho vendendo T.G. 15 e R.T. 120 do Paraguai",
+            data_publicacao=datetime(2026, 12, 1),
+            veiculo="Superintendência Regional da PF em Rondônia",
+            metadados={"orgao": "Polícia Federal", "esfera": "federal", "uf": "RO", "municipio": "Ji-Paraná"}
+        )
+        # Evento 16: Operação Conjunta PF/RFB Reenvase Clandestino (Cuiabá/MT e Porto Velho/RO - 09 Dezembro 2026)
+        yield DiscoveredItem(
+            url="https://www.gov.br/pf/pt-br/assuntos/noticias/2026/12/pf-e-rfb-cumprem-10-mandados-mt-ro-reenvase-canetas-emagrecedoras",
+            titulo="PF e Receita Federal cumprem 10 mandados em MT e RO contra esquema de reenvase clandestino de tirzepatida e semaglutida",
+            data_publicacao=datetime(2026, 12, 9),
+            veiculo="Superintendência Regional da PF em Mato Grosso",
+            metadados={"orgao": "Polícia Federal", "esfera": "federal", "uf": "MT", "municipio": "Cuiabá"}
+        )
+        # Evento 17: Operação PF em Condomínios (São José dos Campos / SP - 17 Dezembro 2026)
+        yield DiscoveredItem(
+            url="https://www.gov.br/pf/pt-br/assuntos/noticias/2026/12/pf-sao-jose-dos-campos-venda-clandestina-canetas-peptideos",
+            titulo="PF deflagra operação em São José dos Campos contra comércio clandestino de canetas emagrecedoras e peptídeos sintéticos em condomínios",
+            data_publicacao=datetime(2026, 12, 17),
+            veiculo="Delegacia da PF em São José dos Campos/SP",
+            metadados={"orgao": "Polícia Federal", "esfera": "federal", "uf": "SP", "municipio": "São José dos Campos"}
+        )
 
     async def fetch(self, item: DiscoveredItem) -> RawDocument:
-        if "800-frascos-tg15" in item.url:
+        if "alcance-regulatorio" in item.url:
+            conteudo = """
+            POLÍCIA FEDERAL - OPERAÇÃO ALCANCE REGULATÓRIO (RONDÔNIA)
+            Publicado em 01/12/2026. Local: Ji-Paraná/RO e Porto Velho/RO.
+            A Polícia Federal cumpriu quatro mandados da 2ª Vara de Garantias (TJRO) — três em Ji-Paraná e um em Porto Velho —
+            prendendo dois investigados em flagrante pela venda clandestina via redes sociais de T.G. 15 e R.T. 120 do Paraguai.
+            """.strip().encode("utf-8")
+        elif "reenvase-canetas" in item.url:
+            conteudo = """
+            POLÍCIA FEDERAL / RECEITA FEDERAL - MATO GROSSO E RONDÔNIA
+            Publicado em 09/12/2026. Local: Cuiabá/MT, Várzea Grande/MT, Primavera do Leste/MT e Porto Velho/RO.
+            PF e RFB cumpriram 10 mandados de busca e apreensão da 7ª Vara Federal Criminal de MT contra grupo que trazia insumos
+            de Pedro Juan Caballero (Paraguai) e realizava fracionamento e reenvase clandestino de tirzepatida e semaglutida em canetas dosadoras.
+            """.strip().encode("utf-8")
+        elif "sao-jose-dos-campos" in item.url:
+            conteudo = """
+            POLÍCIA FEDERAL - SÃO JOSÉ DOS CAMPOS/SP
+            Publicado em 17/12/2026. Local: São José dos Campos/SP.
+            A Polícia Federal cumpriu mandados da 2ª Vara Federal contra venda clandestina de canetas emagrecedoras de tirzepatida,
+            peptídeos sintéticos e toxina botulínica oriundos do Paraguai em grupos fechados de condomínios via aplicativos de mensagens.
+            """.strip().encode("utf-8")
+        elif "800-frascos-tg15" in item.url:
             conteudo = """
             POLÍCIA FEDERAL - AEROPORTO DE SÃO LUÍS/MA (SETOR DE CARGAS)
             Publicado em 19/11/2026. Local: São Luís/MA.

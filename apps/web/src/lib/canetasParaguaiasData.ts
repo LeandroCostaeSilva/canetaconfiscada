@@ -93,9 +93,9 @@ export const MARCAS_PARAGUAIAS_OFICIAIS: MarcaParaguaia[] = [
   },
   {
     id: "tg-t-g",
-    marca: "TG ou T.G.",
-    variacoes: ["TG", "T.G.", "TG 15mg", "T.G. Tirzepatida"],
-    principioAlegado: "Tirzepatida (15 mg)",
+    marca: "TG ou T.G. (T.G. 15)",
+    variacoes: ["TG", "T.G.", "TG 15mg", "T.G. 15", "T.G. Tirzepatida"],
+    principioAlegado: "Tirzepatida (15 mg / 0,5 mL)",
     resolucaoRE: "Resolução-RE nº 214 (e RE nº 690)",
     dataPublicacao: "20/01/2026",
     acaoFiscal:
@@ -103,7 +103,7 @@ export const MARCAS_PARAGUAIAS_OFICIAIS: MarcaParaguaia[] = [
     procedencia: "Paraguai / Laboratórios não registrados",
     status: "Apreensão & Proibição Total",
     detalhes:
-      "Um dos primeiros produtos a circular ostensivamente em grupos de mensagens e academias. Alvo de operações integradas da Polícia Federal, Receita e Vigilâncias locais.",
+      "Alvo de apreensões recorrentes em aeroportos (São Luís/MA, 800 frascos) e na Operação Alcance Regulatório (RO). Laudos conjuntos PF/ANVISA (dez/2026) detectaram amostras de T.G. sem princípio ativo ou com contaminação microbiológica.",
     linkAnvisaLegis: LINK_ANVISALEGIS_OFICIAL,
   },
   {
@@ -199,7 +199,7 @@ export const MARCAS_PARAGUAIAS_OFICIAIS: MarcaParaguaia[] = [
   {
     id: "retagen-liberty-ayus",
     marca: "Retagen / Liberty Pharma / Ayus Genetics",
-    variacoes: ["Retagen 40mg", "Liberty Pharma", "Ayus Genetics", "Peptídeos do Brasil"],
+    variacoes: ["Retagen 40mg", "Liberty Pharma", "Ayus Genetics", "Retatrutide Ayus Genetics 20mg", "GHK-Cu Ayus Genetics 100mg", "Peptídeos do Brasil"],
     principioAlegado: "Retatrutida / Tirzepatida / GHK-Cu",
     resolucaoRE: "Resoluções-RE nº 4.035 e nº 4.622",
     dataPublicacao: "14/10/2026 e 26/11/2026",
@@ -208,7 +208,37 @@ export const MARCAS_PARAGUAIAS_OFICIAIS: MarcaParaguaia[] = [
     procedencia: "E-commerce clandestino / Origem desconhecida",
     status: "Apreensão & Proibição Total",
     detalhes:
-      "Linha de emagrecedores experimentais (retatrutida sem registro em nenhum país) e peptídeos comercializados em lojas virtuais como produtos de pesquisa.",
+      "Linha de emagrecedores experimentais (retatrutida sem registro aprovado em nenhum país do mundo) e peptídeos fora do núcleo (GHK-Cu 100mg) comercializados em lojas virtuais como produtos de pesquisa.",
+    linkAnvisaLegis: LINK_ANVISALEGIS_OFICIAL,
+  },
+  {
+    id: "rt-120",
+    marca: "R.T. 120 / RT 120",
+    variacoes: ["R.T. 120", "RT 120", "Retatrutide RT120"],
+    principioAlegado: "Retatrutida / Tirzepatida (120 mg)",
+    resolucaoRE: "Proibição Geral ANVISA (Retatrutida) & Op. Alcance Regulatório PF",
+    dataPublicacao: "01/12/2026",
+    acaoFiscal:
+      "Apreensão em operações da Polícia Federal, prisão em flagrante por contrabando/Art. 273 CP e proibição total de comercialização por ausência de registro no Brasil e no mundo.",
+    procedencia: "Paraguai (Ciudad del Este) / Mercado clandestino",
+    status: "Apreensão & Proibição Total",
+    detalhes:
+      "Apresentação clandestina identificada em Rondônia (Ji-Paraná e Porto Velho) na Operação Alcance Regulatório da PF (01/12/2026) ao lado da marca paraguaia T.G. 15.",
+    linkAnvisaLegis: LINK_ANVISALEGIS_OFICIAL,
+  },
+  {
+    id: "suspensao-ifas-glp1-dez2026",
+    marca: "IFAs GLP-1 para Manipulação & Revisão RDC 67/2007",
+    variacoes: ["IFA Semaglutida", "IFA Tirzepatida", "NT 200/2025 Revogada", "Suspensão 270 dias"],
+    principioAlegado: "Tirzepatida / Semaglutida / Agonistas GLP-1",
+    resolucaoRE: "Decisão Dicol ANVISA (23ª ROP) — Suspensão 270 dias + Revisão RDC 67/2007",
+    dataPublicacao: "16/12/2026",
+    acaoFiscal:
+      "Suspensão cautelar por 270 dias da importação de IFAs agonistas de GLP-1 para farmácias de manipulação, revogação da NT 200/2025 e exigência de análise INCQS/Fiocruz para novos lotes.",
+    procedencia: "Importação de Insumos Farmacêuticos Ativos (IFAs)",
+    status: "Proibição de Importação & Recolhimento",
+    detalhes:
+      "Motivada por estudo pericial conjunto PF/ANVISA/USP divulgado em 16/12/2026 que constatou fungos, bactérias, ausência de princípio ativo e misturas não autorizadas em amostras apreendidas. Medicamentos industrializados regulares não foram afetados.",
     linkAnvisaLegis: LINK_ANVISALEGIS_OFICIAL,
   },
 ];

@@ -39,7 +39,7 @@ DEEPSEEK_BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
 DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-chat")
 
 REGEX_CANETAS_PARAGUAIAS = re.compile(
-    r"t36|j36|lipoless|tirzec|gluconex|glucone|tirzedral|tirzedra|\btg\b|synedica|rapha|slimex|tirzepatide there|tirzemax",
+    r"t36|j36|lipoless|tirzec|gluconex|glucone|tirzedral|tirzedra|\bt\.?\s?g\.?\b|synedica|rapha|slimex|tirzepatide there|tirzemax|tz gold|retagen|liberty pharma|ayus genetics|\br\.?\s?t\.?\s?120\b",
     re.IGNORECASE
 )
 
@@ -132,6 +132,7 @@ EVENTOS_NACIONAIS = {
     "EVT-2026-000172",  # Maceió / AL - Fábrica clandestina Tabuleiro dos Martins
     "EVT-2026-000174",  # Goiânia / GO - Operação Heavy Pen
     "EVT-2026-000175",  # Ribeirão das Neves / MG - Laboratório clandestino Bairro Veneza
+    "EVT-2026-000188",  # Cuiabá/MT & Porto Velho/RO - Reenvase clandestino PF/RFB
 }
 
 def classificar_origem_produto(cod_evento: str, produto: dict) -> str:
@@ -453,13 +454,14 @@ def consultar_deepseek_inteligencia(eventos: list, serie: dict, localizacoes: di
             "periodo_analisado": "Janeiro/2026 a Dezembro/2026 (Últimos 12 meses)",
             "ufs_cobertas": len(localizacoes.get("ranking_ufs", [])),
             "balanco_macro_receita_federal_jan_nov_2026": "548,7 mil canetas/ampolas apreendidas nacionalmente em balanço oficial da RFB (+1.541,2% frente a 33,4 mil em 2025; R$ 157,2 milhões; PR 71,6%, SP 8,9%, MS 5,9%)",
+            "suspensao_dicol_anvisa_16_dez_2026": "Suspensão cautelar por 270 dias da importação de IFAs de agonistas GLP-1 para manipulação + revogação da NT 200/2025 e revisão da RDC 67/2007 após estudo pericial conjunto PF/ANVISA/USP constatar fungos, bactérias e frascos sem princípio ativo.",
         },
         "distribuicao_origem_fabricacao": {
             "fabricados_no_exterior": {
                 "unidades": tot_ext,
                 "participacao_percentual": f"{(tot_ext / tot_geral * 100):.1f}%" if tot_geral else "88.3%",
-                "principais_fontes": "Canetas paraguaias clandestinas (T36, Lipoless, TG/T.G. 15, Tirzec, Gluconex, Tirzedral, Synedica, Rapha, Slimex, Tirzemax, TZ Gold), lotes contrafeitos de marcas regulares e peptídeos de pesquisa importados ilegalmente (GHK-Cu, BPC-157, TB-500, MOTS-c, retatrutida).",
-                "vias_de_entrada": "Aduana da Ponte Internacional da Amizade (Foz do Iguaçu/PR), BR-277 (Cascavel/PR), BR-282 (Cunha Porã e Rancho Queimado/SC), BR-386 (Seberi/RS), Corumbá/MS, Uruguaiana/RS e terminais aéreos (Guarulhos/Viracopos em SP, Galeão/RJ e São Luís/MA).",
+                "principais_fontes": "Canetas paraguaias clandestinas (T36, Lipoless, TG/T.G. 15, R.T. 120, Tirzec, Gluconex, Tirzedral, Synedica, Rapha, Slimex, Tirzemax, TZ Gold), lotes contrafeitos de marcas regulares e peptídeos de pesquisa importados ilegalmente (GHK-Cu, BPC-157, TB-500, MOTS-c, retatrutida).",
+                "vias_de_entrada": "Aduana da Ponte Internacional da Amizade (Foz do Iguaçu/PR), BR-277 (Cascavel/PR), BR-282 (Cunha Porã e Rancho Queimado/SC), BR-386 (Seberi/RS), BR-364 (RO/MT), Corumbá/MS, Uruguaiana/RS e terminais aéreos (Guarulhos/Viracopos em SP, Galeão/RJ e São Luís/MA).",
                 "caracteristica_risco": "Ruptura completa da cadeia de frio (2°C a 8°C), embalagens sem registro ANVISA e ausência total de controle fitoterápico/esterilização."
             },
             "fabricacao_nacional": {
@@ -473,7 +475,7 @@ def consultar_deepseek_inteligencia(eventos: list, serie: dict, localizacoes: di
             "canetas_paraguaias_nucleo_glp1": {
                 "unidades": tot_parag,
                 "participacao_percentual": f"{(tot_parag / tot_geral * 100):.1f}%" if tot_geral else "0%",
-                "marcas_detectadas": ["T36 (Tirzepatida)", "Lipoless (Semaglutida)", "TG (Tirzepatida)", "Tirzec", "Gluconex", "Tirzedral", "Synedica", "Rapha", "Slimex", "Tirzemax"],
+                "marcas_detectadas": ["T36 (Tirzepatida)", "Lipoless (Semaglutida)", "TG / T.G. 15 (Tirzepatida)", "R.T. 120 (Retatrutida/Tirzepatida)", "Tirzec", "Gluconex", "Tirzedral", "Synedica", "Rapha", "Slimex", "Tirzemax", "TZ Gold", "Retagen / Ayus Genetics"],
                 "situacao_sanitaria": "Produtos sem registro na ANVISA, produzidos e envasados clandestinamente ou importados ilegalmente do Paraguai sem controle de esterilidade e temperatura."
             },
             "lotes_falsificados_marcas_regulares_nucleo_glp1": {
@@ -617,8 +619,8 @@ def consultar_deepseek_inteligencia(eventos: list, serie: dict, localizacoes: di
         "O Estado do Paraná desponta como o principal teatro operacional de apreensões físicas, tendo o município fronteiriço de Foz do Iguaçu, o aeroporto internacional e o entroncamento da rodovia BR-277 em Cascavel "
         "como epicentros da interceptação de canetas paraguaias clandestinas. O Estado de São Paulo atua como "
         "segundo vértice crítico, com grande volume de apreensões registradas tanto nos entrepostos aeroportuários de Guarulhos e Viracopos (Campinas) em cargas aéreas e peptídeos de pesquisa, quanto na Rodovia Fernão Dias e laboratórios clandestinos na capital. "
-        "O Distrito Federal destaca-se pela concentração de medidas cautelares e resoluções publicadas pela ANVISA no Diário Oficial da União e pela Senacon/MJSP (incluindo as Resoluções-RE nº 4.009, 4.035, 4.422 e 4.622 e o bloqueio de anúncios no Alibaba e AliExpress em novembro de 2026), "
-        "enquanto operações em Minas Gerais (como o fechamento de laboratório clandestino de retatrutida, tirzepatida e anabolizantes em Ribeirão das Neves, apreensões em Uberaba e a Operação Peso Oculto em Montes Claros), na BR-282 em Santa Catarina (Cunha Porã e Rancho Queimado), em Porto Alegre/RS (DENARC com GHK-Cu e peptídeos diversos), em São Luís/MA (800 frascos T.G. 15) e operações como Heavy Pen, Além do Horizonte, Efeito Colateral, Aisthesis, Rota Farmacêutica, Fim do Ciclo, Dose Certa, Dose Letal e Off-Label ampliaram a repressão em todo o país. No plano macroeconômico aduaneiro, balanço da Receita Federal registra 548,7 mil canetas/ampolas apreendidas entre janeiro e novembro de 2026 (R$ 157,2 milhões, +1.541,2% frente a 2025; PR 71,6%, SP 8,9%, MS 5,9%).\n\n"
+        "O Distrito Federal destaca-se pela concentração de medidas cautelares e resoluções publicadas pela ANVISA no Diário Oficial da União e pela Senacon/MJSP (incluindo as Resoluções-RE nº 4.009, 4.035, 4.422 e 4.622, a decisão da 23ª ROP da Dicol de 16/12/2026 suspendendo por 270 dias a importação de IFAs GLP-1 para manipulação com revogação da NT 200/2025, e o bloqueio de anúncios no Alibaba e AliExpress), "
+        "enquanto operações em Minas Gerais (como o fechamento de laboratório clandestino de retatrutida, tirzepatida e anabolizantes em Ribeirão das Neves, apreensões em Uberaba e a Operação Peso Oculto em Montes Claros), em São José dos Campos/SP (17/12/2026, condomínios), em Foz do Iguaçu/PR (640 ampolas em 09/12/2026), em Rondônia e Mato Grosso (Operação Alcance Regulatório com T.G. 15 e R.T. 120 e mandados contra reenvase clandestino), na BR-282 em Santa Catarina (Cunha Porã e Rancho Queimado), em Porto Alegre/RS (DENARC com GHK-Cu e peptídeos diversos), em São Luís/MA (800 frascos T.G. 15) e operações como Heavy Pen, Além do Horizonte, Efeito Colateral, Aisthesis, Rota Farmacêutica, Fim do Ciclo, Dose Certa, Dose Letal e Off-Label ampliaram a repressão em todo o país. No plano macroeconômico aduaneiro, balanço da Receita Federal registra 548,7 mil canetas/ampolas apreendidas entre janeiro e novembro de 2026 (R$ 157,2 milhões, +1.541,2% frente a 2025; PR 71,6%, SP 8,9%, MS 5,9%), enquanto perícias conjuntas PF/ANVISA/USP divulgadas em 16/12/2026 comprovaram contaminações por fungos/bactérias e frascos sem princípio ativo.\n\n"
         "3. Análise do Gráfico Histórico de Evolução (Últimos 12 Meses)\n"
         f"A análise descritiva da evolução temporal nos últimos 12 meses (janeiro de 2026 a dezembro de 2026) evidencia uma clara assimetria estrutural entre produtos de Fabricação Nacional versus Fabricados no Exterior. "
         f"Os produtos Fabricados no Exterior concentram a maior parcela do mercado ilícito, respondendo por {tot_ext:,} unidades apreendidas ({pct_ext}), impulsionados pela escalada do contrabando aduaneiro, canetas paraguaias e importações clandestinas de peptídeos. "
