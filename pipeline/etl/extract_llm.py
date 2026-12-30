@@ -31,6 +31,7 @@ class ExtractorEngine:
             ("cunha porã", "Cunha Porã", "SC"),
             ("rancho queimado", "Rancho Queimado", "SC"),
             ("seberi", "Seberi", "RS"),
+            ("torres", "Torres", "RS"),
             ("ponta porã", "Ponta Porã", "MS"),
             ("dourados", "Dourados", "MS"),
             ("feira de santana", "Feira de Santana", "BA"),

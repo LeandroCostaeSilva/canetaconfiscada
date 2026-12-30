@@ -4918,7 +4918,7 @@ const evs = [
               "origem_fabricacao": "exterior"
           }
       ],
-      "resumo": "Diretoria Colegiada da ANVISA aprova em 16/12/2026 a suspensão cautelar por 270 dias da importação de IFAs para manipulação de agonistas de GLP-1 e coagonistas (tirzepatida e semaglutida), revoga a NT 200/2025 e inicia revisão da RDC 67/2007 após força-tarefa pericial PF/ANVISA/USP detectar fungos, bactérias, ausência de princípio ativo e misturas irregulares em amostras apreendidas.",
+      "resumo": "Diretoria Colegiada da ANVISA aprova em 16/12/2026 (e oficializa em 24/12/2026) a suspensão cautelar por 270 dias da importação de IFAs para manipulação de agonistas de GLP-1 e coagonistas (tirzepatida e semaglutida), revoga a NT 200/2025 e inicia revisão da RDC 67/2007 após força-tarefa pericial PF/ANVISA/USP detectar fungos, bactérias, ausência de princípio ativo e misturas irregulares em amostras apreendidas.",
       "fontes": [
           {
               "tipo": "primaria",
@@ -5151,6 +5151,291 @@ const evs = [
               "url": "https://www.diariodaamazonia.com.br/operacao-alcance-regulatorio-da-pf-combate-venda-ilegal-de-canetas-emagrecedoras-em-ro/",
               "data": "2026-12-01",
               "sha256": "b0112f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e"
+          }
+      ]
+  },
+  {
+      "id": "81",
+      "codigo_publico": "EVT-2026-000190",
+      "camada": "fisica",
+      "tipos_medida": [
+          "Apreensão Recorde Nacional (Posto Fiscal)",
+          "Prisão em Flagrante",
+          "Encaminhamento à Polícia Federal"
+      ],
+      "data_fato": "2026-12-27",
+      "precisao_data": "dia",
+      "uf_sigla": "RS",
+      "municipio": "Torres",
+      "local_descricao": "Posto Fiscal da Receita Estadual — Torres / Litoral Norte RS",
+      "tipo_local": "posto_fiscal",
+      "precisao_geo": "local_nomeado",
+      "lat": -29.3353,
+      "lng": -49.7269,
+      "confianca": 0.99,
+      "unidades_totais": 66550,
+      "orgaos": [
+          { "nome": "Receita Estadual do Rio Grande do Sul", "sigla": "RE-RS", "papel": "executor" },
+          { "nome": "Brigada Militar do RS (GAFF)", "sigla": "BM-RS", "papel": "executor" },
+          { "nome": "Polícia Federal", "sigla": "PF", "papel": "apoio" }
+      ],
+      "produtos": [
+          {
+              "nome": "Tirzepatida 15mg/0,5ml (Maior Apreensão do País — Posto Fiscal Torres)",
+              "principio_ativo": "tirzepatida",
+              "marca": "Tirzec / Contrabando Paraguai (Mounjaro Clandestino)",
+              "categoria": "nucleo_glp1",
+              "quantidade": 66000,
+              "unidade": "ampola",
+              "forma_farmaceutica": "Ampola / Dose Injetável",
+              "situacao": "66 mil doses/ampolas de origem paraguaia ocultadas atrás de paletes em caminhão (Santa Cruz do Sul–SP); carga total avaliada entre R$ 28,4 milhões e R$ 29 milhões",
+              "origem_fabricacao": "exterior"
+          },
+          {
+              "nome": "Retatrutida Experimental (550 Canetas / 2.200 Doses — Torres)",
+              "principio_ativo": "retatrutida",
+              "marca": "Retatrutida Clandestina (Sem Registro Mundial)",
+              "categoria": "nucleo_glp1",
+              "quantidade": 550,
+              "unidade": "caneta_preenchida",
+              "forma_farmaceutica": "Caneta Injetável",
+              "situacao": "Substância experimental sem aprovação da ANVISA ou do FDA interceptada junto ao megacarregamento de tirzepatida",
+              "origem_fabricacao": "exterior"
+          }
+      ],
+      "resumo": "Receita Estadual do RS e Brigada Militar realizam em 27/12/2026 no Posto Fiscal de Torres (RS) a maior apreensão de canetas emagrecedoras já registrada no país: 66.000 ampolas/doses de tirzepatida (15mg/0,5ml) e 550 canetas (2.200 doses) de retatrutida experimental, avaliadas em R$ 28,4 a R$ 29 milhões, ocultadas atrás de paletes em caminhão com destino a São Paulo; dois envolvidos presos em flagrante.",
+      "fontes": [
+          {
+              "tipo": "primaria",
+              "veiculo": "Brigada Militar / Estado do RS",
+              "nome": "Brigada Militar / Receita Estadual RS",
+              "titulo": "Receita Estadual e Brigada Militar realizam em Torres maior apreensão de tirzepatida e retatrutida do país",
+              "url": "https://www.brigadamilitar.rs.gov.br/2026/12/brigada-militar-e-receita-estadual-apreendem-carga-milionaria-emagrecedores-torres",
+              "data": "2026-12-27",
+              "sha256": "a2712a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f"
+          },
+          {
+              "tipo": "secundaria",
+              "veiculo": "G1 Rio Grande do Sul / Gazeta do Sul",
+              "nome": "G1 RS",
+              "titulo": "Carga de R$ 29 milhões com 66 mil doses de tirzepatida e 550 canetas de retatrutida é apreendida em Torres",
+              "url": "https://g1.globo.com/rs/rio-grande-do-sul/noticia/2026/12/27/receita-estadual-brigada-militar-apreendem-66-mil-doses-tirzepatida-550-canetas-retatrutida-torres.ghtml",
+              "data": "2026-12-27",
+              "sha256": "a2712b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a"
+          }
+      ]
+  },
+  {
+      "id": "82",
+      "codigo_publico": "EVT-2026-000191",
+      "camada": "fisica",
+      "tipos_medida": [
+          "Apreensão Aeroportuária",
+          "Prisão em Flagrante"
+      ],
+      "data_fato": "2026-12-27",
+      "precisao_data": "dia",
+      "uf_sigla": "RJ",
+      "municipio": "Rio de Janeiro",
+      "local_descricao": "Aeroporto Internacional do Galeão (GIG) — Rio de Janeiro / RJ",
+      "tipo_local": "aeroporto",
+      "precisao_geo": "local_nomeado",
+      "lat": -22.8099,
+      "lng": -43.2505,
+      "confianca": 0.98,
+      "unidades_totais": 600,
+      "orgaos": [
+          { "nome": "Polícia Federal", "sigla": "PF", "papel": "executor" }
+      ],
+      "produtos": [
+          {
+              "nome": "Tirzepatida e Retatrutida Clandestinas (Bagagem Despachada — Galeão)",
+              "principio_ativo": "tirzepatida",
+              "marca": "Contrabando sem Registro (Tirzepatida / Retatrutida)",
+              "categoria": "nucleo_glp1",
+              "quantidade": 600,
+              "unidade": "ampola",
+              "forma_farmaceutica": "Ampola Injetável",
+              "situacao": "Cerca de 600 ampolas de medicamentos emagrecedores (incluindo tirzepatida e retatrutida sem registro) ocultadas em bagagem despachada com eletrônicos e cosméticos ilegais",
+              "origem_fabricacao": "exterior"
+          }
+      ],
+      "resumo": "Polícia Federal prende em flagrante no Aeroporto Internacional do Galeão (RJ), em 27/12/2026, passageiro transportando cerca de 600 ampolas de medicamentos emagrecedores irregulares (incluindo tirzepatida e retatrutida) escondidas na bagagem despachada.",
+      "fontes": [
+          {
+              "tipo": "primaria",
+              "veiculo": "Portal da Polícia Federal",
+              "nome": "Polícia Federal RJ",
+              "titulo": "PF prende passageiro com 600 ampolas de tirzepatida e retatrutida no Aeroporto do Galeão",
+              "url": "https://www.gov.br/pf/pt-br/assuntos/noticias/2026/12/pf-prende-passageiro-600-ampolas-tirzepatida-retatrutida-galeao",
+              "data": "2026-12-27",
+              "sha256": "b2712c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b"
+          }
+      ]
+  },
+  {
+      "id": "83",
+      "codigo_publico": "EVT-2026-000192",
+      "camada": "fisica",
+      "tipos_medida": [
+          "Apreensão em Ônibus Interestadual"
+      ],
+      "data_fato": "2026-12-22",
+      "precisao_data": "dia",
+      "uf_sigla": "PR",
+      "municipio": "Foz do Iguaçu",
+      "local_descricao": "Abordagem PF/PMPR em Ônibus Interestadual (Foz do Iguaçu → Bahia)",
+      "tipo_local": "rodovia_federal",
+      "precisao_geo": "municipio",
+      "lat": -25.5163,
+      "lng": -54.5854,
+      "confianca": 0.97,
+      "unidades_totais": 1001,
+      "orgaos": [
+          { "nome": "Polícia Federal", "sigla": "PF", "papel": "executor" },
+          { "nome": "Polícia Militar do Paraná", "sigla": "PMPR", "papel": "executor" }
+      ],
+      "produtos": [
+          {
+              "nome": "Tirzepatida Contrabandeada em Ônibus (Destino Bahia)",
+              "principio_ativo": "tirzepatida",
+              "marca": "Contrabando Paraguai",
+              "categoria": "nucleo_glp1",
+              "quantidade": 1000,
+              "unidade": "ampola",
+              "forma_farmaceutica": "Ampola Injetável",
+              "situacao": "Mais de mil ampolas apreendidas pela PF e PMPR em ônibus interestadual rumo à Bahia sem refrigeração ou registro na ANVISA",
+              "origem_fabricacao": "exterior"
+          },
+          {
+              "nome": "Esteroides Anabolizantes — Lote Associado (Ônibus Foz → BA)",
+              "principio_ativo": "esteroides anabolizantes",
+              "marca": "Contrabando Paraguai",
+              "categoria": "peptideo_fora_nucleo",
+              "quantidade": 1,
+              "unidade": "lote_apreendido",
+              "forma_farmaceutica": "Frascos e Ampolas Injetáveis",
+              "situacao": "Apreendidos no mesmo carregamento clandestino de emagrecedores oriundo da fronteira",
+              "origem_fabricacao": "exterior"
+          }
+      ],
+      "resumo": "Polícia Federal e Polícia Militar do Paraná interceptam ônibus interestadual em Foz do Iguaçu (PR) em 22/12/2026 e apreendem mais de mil ampolas de tirzepatida e lote de anabolizantes contrabandeados do Paraguai que seriam distribuídos na Bahia.",
+      "fontes": [
+          {
+              "tipo": "primaria",
+              "veiculo": "Portal da Polícia Federal / UOL",
+              "nome": "Polícia Federal / PMPR",
+              "titulo": "PF e PMPR apreendem mais de mil ampolas de tirzepatida e anabolizantes em ônibus com destino à Bahia",
+              "url": "https://www.gov.br/pf/pt-br/assuntos/noticias/2026/12/pf-pmpr-apreendem-1000-ampolas-tirzepatida-anabolizantes-onibus-foz",
+              "data": "2026-12-22",
+              "sha256": "c2212d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c"
+          }
+      ]
+  },
+  {
+      "id": "84",
+      "codigo_publico": "EVT-2026-000193",
+      "camada": "regulatoria",
+      "tipos_medida": [
+          "Proibição & Apreensão Nacional de Lotes Falsificados (ANVISA)"
+      ],
+      "data_fato": "2026-11-06",
+      "precisao_data": "dia",
+      "uf_sigla": "DF",
+      "municipio": "Brasília",
+      "local_descricao": "ANVISA / DOU — Lotes Falsificados de Mounjaro® (Eli Lilly) e Diluentes Irregulares",
+      "tipo_local": "orgao_federal",
+      "precisao_geo": "nacional",
+      "lat": -15.7939,
+      "lng": -47.8828,
+      "confianca": 0.99,
+      "unidades_totais": 5,
+      "orgaos": [
+          { "nome": "Agência Nacional de Vigilância Sanitária", "sigla": "ANVISA", "papel": "emissor_ato" },
+          { "nome": "Imprensa Nacional / DOU", "sigla": "DOU", "papel": "registro" }
+      ],
+      "produtos": [
+          {
+              "nome": "Mounjaro® (Tirzepatida) — 5 Lotes Falsificados (2,5mg, 5mg e 15mg)",
+              "principio_ativo": "tirzepatida",
+              "marca": "Mounjaro",
+              "categoria": "nucleo_glp1",
+              "quantidade": 5,
+              "unidade": "lote_falsificado",
+              "forma_farmaceutica": "Caneta Preenchida Falsificada",
+              "situacao": "Lotes falsificados não reconhecidos pelo fabricante original (2,5mg KUSTR43969410; 5mg B55010; 15mg D810042, D838889 e 2138737) proibidos e sob ordem de apreensão pela ANVISA em 06/11/2026, junto a águas bacteriostáticas sem registro",
+              "origem_fabricacao": "exterior"
+          }
+      ],
+      "resumo": "ANVISA publica em 06/11/2026 proibição de comercialização, distribuição e uso e determina apreensão nacional de cinco lotes falsificados da marca regular Mounjaro® (KUSTR43969410, B55010, D810042, D838889 e 2138737), não reconhecidos pela Eli Lilly, além de diluentes e águas bacteriostáticas sem registro.",
+      "fontes": [
+          {
+              "tipo": "primaria",
+              "veiculo": "Agência Brasil / ANVISA",
+              "nome": "ANVISA / EBC",
+              "titulo": "Anvisa proíbe e determina apreensão de cinco lotes falsificados de Mounjaro e diluentes sem registro",
+              "url": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-proibe-lotes-falsificados-mounjaro-novembro-2026",
+              "data": "2026-11-06",
+              "sha256": "d0611e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d"
+          }
+      ]
+  },
+  {
+      "id": "85",
+      "codigo_publico": "EVT-2026-000194",
+      "camada": "judicial",
+      "tipos_medida": [
+          "Operação Peptídeos (Mandados de Busca, Apreensão e Prisão)",
+          "Interdição de Clínicas e Farmácias Irregulares"
+      ],
+      "data_fato": "2026-03-11",
+      "precisao_data": "dia",
+      "uf_sigla": "BA",
+      "municipio": "Salvador",
+      "local_descricao": "Operação Peptídeos — Salvador, RMS (BA) e São Paulo (SP)",
+      "tipo_local": "clinica_estetica",
+      "precisao_geo": "municipio",
+      "lat": -12.9777,
+      "lng": -38.5016,
+      "confianca": 0.97,
+      "unidades_totais": 2,
+      "orgaos": [
+          { "nome": "Polícia Civil da Bahia (DEIC / DECON)", "sigla": "PC-BA", "papel": "executor" }
+      ],
+      "produtos": [
+          {
+              "nome": "Canetas Emagrecedoras e Ampolas de Tirzepatida sem Registro (Operação Peptídeos)",
+              "principio_ativo": "tirzepatida",
+              "marca": "Manipulação Irregular / Sem Registro",
+              "categoria": "nucleo_glp1",
+              "quantidade": 1,
+              "unidade": "lote_apreendido",
+              "forma_farmaceutica": "Canetas e Ampolas Injetáveis",
+              "situacao": "Apreendidas pela PC-BA (DEIC/DECON) com mandados em Salvador, Lauro de Freitas, Camaçari, Simões Filho, Feira de Santana e São Paulo/SP",
+              "origem_fabricacao": "nacional"
+          },
+          {
+              "nome": "Peptídeos Sintéticos Irregulares em Clínicas de Estética (Operação Peptídeos)",
+              "principio_ativo": "peptideos diversos",
+              "marca": "Peptídeos Clandestinos",
+              "categoria": "peptideo_fora_nucleo",
+              "quantidade": 1,
+              "unidade": "lote_apreendido",
+              "forma_farmaceutica": "Frascos e Ampolas Injetáveis",
+              "situacao": "Interdição de clínicas de estética e farmácias irregulares comercializando peptídeos sem controle térmico ou registro sanitário",
+              "origem_fabricacao": "nacional"
+          }
+      ],
+      "resumo": "Polícia Civil da Bahia (DEIC/DECON) deflagra a Operação Peptídeos em 11/03/2026 cumprindo dezenas de mandados em Salvador, Região Metropolitana, Feira de Santana e São Paulo (SP), com prisões e interdição de clínicas estéticas e farmácias que manipulavam e vendiam clandestinamente canetas emagrecedoras e peptídeos sem registro.",
+      "fontes": [
+          {
+              "tipo": "primaria",
+              "veiculo": "Portal Polícia Civil da Bahia / CNN Brasil",
+              "nome": "PC-BA / DEIC / DECON",
+              "titulo": "Operação Peptídeos da Polícia Civil da Bahia desarticula rede de venda ilegal de emagrecedores e peptídeos na BA e em SP",
+              "url": "https://www.ba.gov.br/policiacivil/noticias/2026/03/operacao-peptideos-desarticula-rede-venda-clandestina-canetas-emagrecedoras-ba-sp",
+              "data": "2026-03-11",
+              "sha256": "e1103f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e"
           }
       ]
   }

@@ -470,7 +470,47 @@ values
    'https://www.diariodaamazonia.com.br/operacao-alcance-regulatorio-da-pf-combate-venda-ilegal-de-canetas-emagrecedoras-em-ro/',
    'Operação Alcance Regulatório da PF prende dois investigados em Rondônia vendendo T.G. 15 e R.T. 120',
    'G1 RO / PF', '2026-12-01', 'raw/2026/12/01/pf_alcance_regulatorio_000189.html',
-   'b0112f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e', 'processado')
+   'b0112f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e', 'processado'),
+
+  -- Evento EVT-2026-000190 (Torres / RS - Receita Estadual RS + Brigada Militar 66.550 un / R$ 29M)
+  ('S01',
+   'https://g1.globo.com/rs/rio-grande-do-sul/noticia/2026/12/27/receita-estadual-brigada-militar-apreendem-66-mil-doses-tirzepatida-550-canetas-retatrutida-torres.ghtml',
+   'https://g1.globo.com/rs/rio-grande-do-sul/noticia/2026/12/27/receita-estadual-brigada-militar-apreendem-66-mil-doses-tirzepatida-550-canetas-retatrutida-torres.ghtml',
+   'Carga de R$ 29 milhões com 66 mil doses de tirzepatida e 550 canetas de retatrutida é apreendida em Torres',
+   'G1 RS / Brigada Militar / Receita Estadual RS', '2026-12-27', 'raw/2026/12/27/rs_torres_66550_000190.html',
+   'a2712b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a', 'processado'),
+
+  -- Evento EVT-2026-000191 (Rio de Janeiro / RJ - PF Aeroporto do Galeão 600 ampolas)
+  ('P04',
+   'https://www.gov.br/pf/pt-br/assuntos/noticias/2026/12/pf-prende-passageiro-600-ampolas-tirzepatida-retatrutida-galeao',
+   'https://www.gov.br/pf/pt-br/assuntos/noticias/2026/12/pf-prende-passageiro-600-ampolas-tirzepatida-retatrutida-galeao',
+   'PF prende passageiro com 600 ampolas de tirzepatida e retatrutida no Aeroporto do Galeão',
+   'Polícia Federal RJ', '2026-12-27', 'raw/2026/12/27/pf_galeao_600_000191.html',
+   'b2712c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b', 'processado'),
+
+  -- Evento EVT-2026-000192 (Foz do Iguaçu / PR - PF/PMPR ônibus destino BA >1.000 ampolas)
+  ('P04',
+   'https://www.gov.br/pf/pt-br/assuntos/noticias/2026/12/pf-pmpr-apreendem-1000-ampolas-tirzepatida-anabolizantes-onibus-foz',
+   'https://www.gov.br/pf/pt-br/assuntos/noticias/2026/12/pf-pmpr-apreendem-1000-ampolas-tirzepatida-anabolizantes-onibus-foz',
+   'PF e PMPR apreendem mais de mil ampolas de tirzepatida e anabolizantes em ônibus com destino à Bahia',
+   'Polícia Federal / PMPR', '2026-12-22', 'raw/2026/12/22/pf_pmpr_foz_000192.html',
+   'c2212d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c', 'processado'),
+
+  -- Evento EVT-2026-000193 (Brasília / DF - ANVISA 5 lotes falsificados Mounjaro)
+  ('P01',
+   'https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-proibe-lotes-falsificados-mounjaro-novembro-2026',
+   'https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-proibe-lotes-falsificados-mounjaro-novembro-2026',
+   'Anvisa proíbe e determina apreensão de cinco lotes falsificados de Mounjaro e diluentes sem registro',
+   'ANVISA / DOU', '2026-11-06', 'raw/2026/11/06/anvisa_mounjaro_lotes_000193.html',
+   'd0611e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d', 'processado'),
+
+  -- Evento EVT-2026-000194 (Salvador / BA - PC-BA Operação Peptídeos)
+  ('S01',
+   'https://www.ba.gov.br/policiacivil/noticias/2026/03/operacao-peptideos-desarticula-rede-venda-clandestina-canetas-emagrecedoras-ba-sp',
+   'https://www.ba.gov.br/policiacivil/noticias/2026/03/operacao-peptideos-desarticula-rede-venda-clandestina-canetas-emagrecedoras-ba-sp',
+   'Operação Peptídeos da Polícia Civil da Bahia desarticula rede de venda ilegal de emagrecedores e peptídeos na BA e em SP',
+   'PC-BA / DEIC / DECON', '2026-03-11', 'raw/2026/03/11/pcba_operacao_peptideos_000194.html',
+   'e1103f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e', 'processado')
 on conflict (url_canonica, sha256_conteudo) do update set
   titulo = excluded.titulo,
   data_publicacao = excluded.data_publicacao,

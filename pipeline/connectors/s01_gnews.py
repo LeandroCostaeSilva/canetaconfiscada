@@ -93,9 +93,38 @@ class GoogleNewsConnector(BaseConnector):
             veiculo="Jornal Força do Vale / G1 RS",
             metadados={"categoria_fonte": "imprensa", "uf": "RS", "municipio": "Porto Alegre"}
         )
+        yield DiscoveredItem(
+            url="https://g1.globo.com/rs/rio-grande-do-sul/noticia/2026/12/27/receita-estadual-brigada-militar-apreendem-66-mil-doses-tirzepatida-550-canetas-retatrutida-torres.ghtml",
+            titulo="Receita Estadual e Brigada Militar apreendem 66 mil ampolas de tirzepatida e 550 canetas de retatrutida em Torres (R$ 29 milhões)",
+            data_publicacao=datetime(2026, 12, 27),
+            veiculo="G1 RS / Brigada Militar / Receita Estadual RS",
+            metadados={"categoria_fonte": "imprensa", "uf": "RS", "municipio": "Torres"}
+        )
+        yield DiscoveredItem(
+            url="https://www.ba.gov.br/policiacivil/noticias/2026/03/operacao-peptideos-desarticula-rede-venda-clandestina-canetas-emagrecedoras-ba-sp",
+            titulo="Operação Peptídeos da PC-BA cumpre mandados na Bahia e em São Paulo contra venda clandestina de canetas emagrecedoras e peptídeos",
+            data_publicacao=datetime(2026, 3, 11),
+            veiculo="Polícia Civil da Bahia / DEIC / DECON",
+            metadados={"categoria_fonte": "imprensa", "uf": "BA", "municipio": "Salvador"}
+        )
 
     async def fetch(self, item: DiscoveredItem) -> RawDocument:
-        if "ribeirao-das-neves" in item.url:
+        if "torres" in item.url:
+            conteudo = """
+            RECEITA ESTADUAL RS / BRIGADA MILITAR — POSTO FISCAL DE TORRES/RS
+            Publicado em 27/12/2026. Torres/RS - Litoral Norte.
+            Na maior apreensão do tipo no país (carga avaliada em R$ 28,4 milhões a R$ 29 milhões), fiscais da Receita Estadual
+            e a Brigada Militar apreenderam em caminhão com destino a São Paulo 66.000 ampolas de tirzepatida (Tirzec/Mounjaro)
+            e 550 canetas de retatrutida experimental sem registro oriundas do Paraguai, escondidas atrás de paletes.
+            """.strip().encode("utf-8")
+        elif "operacao-peptideos" in item.url:
+            conteudo = """
+            POLÍCIA CIVIL DA BAHIA (DEIC/DECON) — OPERAÇÃO PEPTÍDEOS
+            Publicado em 11/03/2026. Salvador/BA (com mandados em Lauro de Freitas, Camaçari, Feira de Santana e São Paulo/SP).
+            A Polícia Civil deflagrou a Operação Peptídeos interditando clínicas de estética e farmácias irregulares e apreendendo
+            canetas emagrecedoras de tirzepatida e peptídeos sintéticos sem registro na ANVISA vendidos sem prescrição via redes sociais.
+            """.strip().encode("utf-8")
+        elif "ribeirao-das-neves" in item.url:
             conteudo = """
             ESTADO DE MINAS / ITATIAIA — RIBEIRÃO DAS NEVES (MG)
             Publicado em 04/12/2026. Ribeirão das Neves/MG - Bairro Veneza.

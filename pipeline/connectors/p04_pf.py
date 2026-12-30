@@ -149,9 +149,39 @@ class PoliciaFederalConnector(BaseConnector):
             veiculo="Delegacia da PF em São José dos Campos/SP",
             metadados={"orgao": "Polícia Federal", "esfera": "federal", "uf": "SP", "municipio": "São José dos Campos"}
         )
+        # Evento 18: Apreensão de 600 ampolas no Galeão (Rio de Janeiro / RJ - 27 Dezembro 2026)
+        yield DiscoveredItem(
+            url="https://www.gov.br/pf/pt-br/assuntos/noticias/2026/12/pf-prende-passageiro-600-ampolas-tirzepatida-retatrutida-galeao",
+            titulo="PF prende passageiro no Aeroporto do Galeão com 600 ampolas de tirzepatida e retatrutida em bagagem despachada",
+            data_publicacao=datetime(2026, 12, 27),
+            veiculo="Comunicação Social da Polícia Federal RJ",
+            metadados={"orgao": "Polícia Federal", "esfera": "federal", "uf": "RJ", "municipio": "Rio de Janeiro"}
+        )
+        # Evento 19: PF e PMPR interceptam ônibus com >1.000 ampolas e anabolizantes (Foz do Iguaçu / PR - 22 Dezembro 2026)
+        yield DiscoveredItem(
+            url="https://www.gov.br/pf/pt-br/assuntos/noticias/2026/12/pf-pmpr-apreendem-1000-ampolas-tirzepatida-anabolizantes-onibus-foz",
+            titulo="PF e PMPR apreendem mais de mil ampolas de tirzepatida e anabolizantes em ônibus interestadual em Foz do Iguaçu",
+            data_publicacao=datetime(2026, 12, 22),
+            veiculo="Delegacia da PF em Foz do Iguaçu / PMPR",
+            metadados={"orgao": "Polícia Federal", "esfera": "federal", "uf": "PR", "municipio": "Foz do Iguaçu"}
+        )
 
     async def fetch(self, item: DiscoveredItem) -> RawDocument:
-        if "alcance-regulatorio" in item.url:
+        if "600-ampolas" in item.url:
+            conteudo = """
+            POLÍCIA FEDERAL - AEROPORTO INTERNACIONAL DO GALEÃO (RIO DE JANEIRO/RJ)
+            Publicado em 27/12/2026. Local: Rio de Janeiro/RJ - Aeroporto do Galeão.
+            A Polícia Federal prendeu em flagrante um passageiro desembarcando com 600 ampolas de tirzepatida e retatrutida
+            sem registro sanitário na ANVISA escondidas em bagagem despachada.
+            """.strip().encode("utf-8")
+        elif "1000-ampolas-tirzepatida" in item.url:
+            conteudo = """
+            POLÍCIA FEDERAL / PMPR - FOZ DO IGUAÇU/PR
+            Publicado em 22/12/2026. Local: Foz do Iguaçu/PR.
+            A Polícia Federal e a Polícia Militar do Paraná interceptaram um ônibus interestadual com destino à Bahia
+            e apreenderam 1.000 ampolas de tirzepatida e anabolizantes contrabandeados do Paraguai sem refrigeração.
+            """.strip().encode("utf-8")
+        elif "alcance-regulatorio" in item.url:
             conteudo = """
             POLÍCIA FEDERAL - OPERAÇÃO ALCANCE REGULATÓRIO (RONDÔNIA)
             Publicado em 01/12/2026. Local: Ji-Paraná/RO e Porto Velho/RO.
